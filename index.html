@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MoldScope - At-Home Mold Testing Kit</title>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '850472237962033');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=850472237962033&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "uw5qfph4zx");
+    </script>
+
+    <link rel="preload" as="image" href="images/mold-split.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        background: #fff;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      /* Header */
+      .header {
+        border-bottom: 1px solid #eee;
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 100;
+      }
+
+      .header-inner {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 40px;
+        padding: 15px 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: #333;
+      }
+
+      .featured-in {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 12px;
+        color: #888;
+      }
+
+      .featured-in span {
+        font-weight: 600;
+      }
+
+      .featured-logos {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        opacity: 0.6;
+      }
+
+      .featured-logos img {
+        height: 20px;
+        filter: grayscale(100%);
+      }
+
+      @media (max-width: 768px) {
+        .header-inner {
+          justify-content: center;
+          padding: 15px 20px;
+          gap: 20px;
+        }
+        .featured-in span {
+          display: none;
+        }
+      }
+
+      /* Main Layout */
+      .main-container {
+        display: flex;
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 30px 40px;
+        gap: 40px;
+      }
+
+      .content {
+        flex: 1;
+        max-width: 750px;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 280px;
+        position: sticky;
+        top: 100px;
+        height: fit-content;
+      }
+
+      .sidebar-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .sidebar-title {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #2563eb;
+      }
+
+      .sidebar-product {
+        position: relative;
+        margin-bottom: 15px;
+      }
+
+      .sidebar-product img {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        border-radius: 8px;
+      }
+
+      .discount-badge {
+        position: absolute;
+        top: -10px;
+        right: 20px;
+        background: #e53935;
+        color: #fff;
+        font-weight: 700;
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 50%;
+      }
+
+      .sidebar-cta {
+        display: block;
+        background: #fdd835;
+        color: #000;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        transition: background 0.3s;
+      }
+
+      .sidebar-cta:hover {
+        background: #fbc02d;
+      }
+
+      .reviews-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .stars {
+        color: #ffc107;
+        font-size: 18px;
+      }
+
+      .rating-text {
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .rating-count {
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 15px;
+      }
+
+      .rating-bars {
+        text-align: left;
+        margin-bottom: 20px;
+      }
+
+      .rating-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 5px;
+        font-size: 13px;
+      }
+
+      .rating-bar .label {
+        color: #2563eb;
+        width: 45px;
+      }
+
+      .rating-bar .bar {
+        flex: 1;
+        height: 8px;
+        background: #e0e0e0;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .rating-bar .fill {
+        height: 100%;
+        background: #ffc107;
+      }
+
+      .rating-bar .percent {
+        width: 35px;
+        text-align: right;
+      }
+
+      .feature-title {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .feature-rating {
+        display: flex;
+        align-items: center;
+        font-size: 13px;
+        margin-bottom: 8px;
+        gap: 10px;
+      }
+
+      .feature-rating span:first-child {
+        width: 75px;
+        flex-shrink: 0;
+      }
+
+      .feature-rating .stars {
+        font-size: 14px;
+        flex: 1;
+        text-align: center;
+      }
+
+      .feature-rating span:last-child {
+        width: 30px;
+        text-align: right;
+      }
+
+      /* Breadcrumb */
+      .breadcrumb {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 15px;
+      }
+
+      /* Main Title */
+      .main-title {
+        font-size: 32px;
+        line-height: 1.3;
+        margin-bottom: 15px;
+      }
+
+      .main-title strong {
+        font-weight: 700;
+      }
+
+      .sale-text {
+        background: #dbeafe;
+        display: inline-block;
+        padding: 8px 15px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        border-radius: 4px;
+        color: #1d4ed8;
+      }
+
+      /* Video/Image placeholder */
+      .media-container {
+        width: 100%;
+        margin-bottom: 25px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .media-container img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* Author info */
+      .author-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .author-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #ddd;
+        object-fit: cover;
+      }
+
+      .author-name {
+        font-weight: 600;
+      }
+
+      .author-date {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #666;
+        font-size: 14px;
+      }
+
+      .verified-icon {
+        color: #2563eb;
+      }
+
+      /* Article content */
+      .article-content p {
+        margin-bottom: 20px;
+        font-size: 16px;
+      }
+
+      .article-content strong {
+        font-weight: 700;
+      }
+
+      .article-content h2 {
+        font-size: 26px;
+        margin: 35px 0 20px;
+        color: #1e293b;
+      }
+
+      .article-content a {
+        color: #2563eb;
+        text-decoration: underline;
+      }
+
+      .highlight-text {
+        font-weight: 700;
+      }
+
+      .intro-text {
+        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 20px;
+        color: #e53935;
+      }
+
+      /* Feature list */
+      .feature-list {
+        margin: 20px 0;
+        list-style: none;
+      }
+
+      .feature-list li {
+        margin-bottom: 12px;
+        padding-left: 30px;
+        position: relative;
+      }
+
+      .feature-list li::before {
+        content: "✅";
+        position: absolute;
+        left: 0;
+      }
+
+      /* Comparison table */
+      .comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        font-size: 14px;
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border: 1px solid #e0e0e0;
+      }
+
+      .comparison-table th {
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .comparison-table tr:nth-child(even) {
+        background: #f8fafc;
+      }
+
+      .comparison-table .highlight {
+        background: #dbeafe;
+        color: #000;
+        font-weight: 800;
+      }
+
+      /* Reviews section */
+      .review-card {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: #f8fafc;
+        border-radius: 12px;
+        border-left: 4px solid #2563eb;
+      }
+
+      .review-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #ddd;
+        flex-shrink: 0;
+        object-fit: cover;
+      }
+
+      .review-content {
+        flex: 1;
+      }
+
+      .review-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 5px;
+      }
+
+      .review-name {
+        font-weight: 700;
+      }
+
+      .review-verified {
+        color: #2563eb;
+      }
+
+      .review-rating {
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        padding: 30px;
+        border-radius: 12px;
+        margin: 30px 0;
+        text-align: center;
+        border: 2px solid #2563eb;
+      }
+
+      .cta-update {
+        color: #e53935;
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .cta-text {
+        font-size: 16px;
+        margin-bottom: 20px;
+      }
+
+      .cta-discount {
+        color: #2563eb;
+        font-weight: 700;
+      }
+
+      .cta-product-images {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        margin-bottom: 20px;
+      }
+
+      .cta-product-images img {
+        width: 45%;
+        max-width: 300px;
+        height: auto;
+        border-radius: 8px;
+      }
+
+      .cta-badges {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+      }
+
+      .cta-badge {
+        text-align: center;
+        font-size: 12px;
+      }
+
+      .cta-badge .icon {
+        font-size: 24px;
+        margin-bottom: 5px;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: #fdd835;
+        color: #000;
+        font-weight: 700;
+        font-size: 18px;
+        text-decoration: none;
+        padding: 15px 40px;
+        border-radius: 8px;
+        transition: background 0.3s;
+      }
+
+      .cta-button:hover {
+        background: #fbc02d;
+      }
+
+      .featured-in-section {
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(37, 99, 235, 0.2);
+      }
+
+      .featured-in-section span {
+        display: block;
+        font-size: 12px;
+        color: #666;
+        font-weight: 600;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .featured-logos-large {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .featured-logos-large img {
+        height: 28px;
+        filter: grayscale(100%);
+        opacity: 0.7;
+        transition: opacity 0.3s;
+      }
+
+      .featured-logos-large img:hover {
+        opacity: 1;
+      }
+
+      /* Steps section */
+      .steps-container {
+        display: flex;
+        gap: 20px;
+        margin: 25px 0;
+        flex-wrap: wrap;
+      }
+
+      .step {
+        flex: 1;
+        min-width: 200px;
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+      }
+
+      .step-number {
+        width: 40px;
+        height: 40px;
+        background: #2563eb;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        margin: 0 auto 15px;
+      }
+
+      .step h4 {
+        margin-bottom: 10px;
+        color: #1e293b;
+      }
+
+      .step p {
+        font-size: 14px;
+        color: #64748b;
+        margin: 0;
+      }
+
+      /* Comments section */
+      .comments-section {
+        margin-top: 40px;
+      }
+
+      .comments-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 25px;
+      }
+
+      .comment {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .comment-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #ddd;
+        flex-shrink: 0;
+        object-fit: cover;
+      }
+
+      .comment-content {
+        flex: 1;
+      }
+
+      .comment-name {
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .comment-text {
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .comment-actions {
+        display: flex;
+        gap: 15px;
+        font-size: 12px;
+        color: #888;
+      }
+
+      .comment-actions span {
+        cursor: pointer;
+      }
+
+      /* Sticky bottom CTA */
+      .sticky-cta {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        padding: 15px;
+        padding-bottom: calc(15px + env(safe-area-inset-bottom, 0px));
+        text-align: center;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+        z-index: 1000;
+        /* iOS fix for dynamic viewport */
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
+      }
+
+      .sticky-cta a {
+        display: inline-block;
+        background: #fdd835;
+        color: #000;
+        font-weight: 700;
+        font-size: 16px;
+        text-decoration: none;
+        padding: 15px 60px;
+        border-radius: 8px;
+        transition: background 0.3s;
+      }
+
+      .sticky-cta a:hover {
+        background: #fbc02d;
+      }
+
+      /* Footer */
+      .footer {
+        background: #f8fafc;
+        padding: 40px;
+        margin-top: 60px;
+        padding-bottom: 100px;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+
+      .footer-logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2563eb;
+        margin-bottom: 15px;
+      }
+
+      .footer-section h4 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 8px;
+      }
+
+      .footer-section ul li a {
+        color: #666;
+        text-decoration: none;
+      }
+
+      .footer-section ul li a:hover {
+        color: #2563eb;
+      }
+
+      .footer-copyright {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #ddd;
+        color: #888;
+        font-size: 14px;
+      }
+
+      .disclaimer {
+        font-size: 11px;
+        color: #888;
+        margin-top: 20px;
+        padding: 15px;
+        background: #f0f0f0;
+        border-radius: 8px;
+      }
+
+      .usa-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #dbeafe;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #1d4ed8;
+        margin-top: 10px;
+      }
+
+      /* Countdown Timer */
+      .countdown-container {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 15px 0;
+      }
+
+      .countdown-box {
+        background: #1e293b;
+        color: #fff;
+        padding: 10px 15px;
+        border-radius: 8px;
+        text-align: center;
+        min-width: 60px;
+      }
+
+      .countdown-box .number {
+        font-size: 24px;
+        font-weight: 700;
+        display: block;
+      }
+
+      .countdown-box .label {
+        font-size: 10px;
+        text-transform: uppercase;
+        opacity: 0.8;
+      }
+
+      .countdown-inline {
+        display: inline-flex;
+        gap: 5px;
+        background: #e53935;
+        color: #fff;
+        padding: 5px 12px;
+        border-radius: 4px;
+        font-weight: 700;
+        margin-left: 10px;
+      }
+
+      .sale-text-wrapper {
+        display: inline;
+      }
+
+      .nowrap {
+        white-space: nowrap;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .main-container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          position: relative;
+          top: 0;
+        }
+
+        .content {
+          max-width: 100%;
+        }
+
+        .featured-logos img {
+          height: 16px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .header {
+          padding: 15px 20px;
+        }
+
+        .featured-in span {
+          display: none;
+        }
+
+        .featured-logos img {
+          height: 14px;
+        }
+
+        .main-container {
+          padding: 20px;
+        }
+
+        .main-title {
+          font-size: 24px;
+        }
+
+        .sale-text {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          gap: 10px;
+        }
+
+        .countdown-inline {
+          margin-left: 0;
+        }
+
+        .cta-badges {
+          gap: 15px;
+        }
+
+        .steps-container {
+          flex-direction: column;
+        }
+
+        .story-image {
+          width: 100% !important;
+          margin-bottom: 15px;
+        }
+      }
+
+      /* FAQ Accordion */
+      .faq-accordion {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 20px 0;
+      }
+
+      .faq-item {
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .faq-item summary {
+        padding: 16px 20px;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #f8fafc;
+        transition: background 0.2s;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::after {
+        content: "+";
+        font-size: 1.4rem;
+        font-weight: 300;
+        color: #64748b;
+        transition: transform 0.2s;
+      }
+
+      .faq-item[open] summary::after {
+        content: "−";
+      }
+
+      .faq-item summary:hover {
+        background: #f1f5f9;
+      }
+
+      .faq-item[open] summary {
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .faq-answer {
+        padding: 16px 20px;
+        color: #475569;
+        line-height: 1.6;
+      }
+
+      /* Collapsible sections */
+      .collapsible-section .preview { display: block; }
+      .collapsible-section .full-content { display: none; }
+      .collapsible-section.expanded .preview { display: none; }
+      .collapsible-section.expanded .full-content { display: block; }
+      .read-more-btn {
+        background: none;
+        border: none;
+        color: #2563eb;
+        font-weight: 600;
+        cursor: pointer;
+        padding: 10px 0;
+        font-size: 14px;
+      }
+      .read-more-btn:hover { text-decoration: underline; }
+      .comments-section .comment:nth-child(n+5) { display: none; }
+      .comments-section.expanded .comment:nth-child(n+5) { display: flex; }
+      .show-more-comments {
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 24px;
+        color: #475569;
+        font-weight: 600;
+        cursor: pointer;
+        margin: 20px auto;
+        display: block;
+      }
+      .show-more-comments:hover { background: #e2e8f0; }
+      .comments-section.expanded .show-more-comments { display: none; }
+
+      /* Product Image Carousel */
+      .product-carousel {
+        position: relative;
+        width: 100%;
+        max-width: 700px;
+        margin: 25px auto;
+        overflow: hidden;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      }
+
+      .carousel-track {
+        display: flex;
+        transition: transform 0.4s ease-in-out;
+      }
+
+      .carousel-slide {
+        width: 100%;
+        min-width: 100%;
+        flex: 0 0 100%;
+      }
+
+      .carousel-slide img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .carousel-dots {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+      }
+
+      .carousel-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.5);
+        border: 2px solid white;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .carousel-dot.active,
+      .carousel-dot:hover {
+        background: white;
+      }
+
+      .carousel-arrow {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        background: rgba(255,255,255,0.9);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        color: #333;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        transition: background 0.3s, transform 0.2s;
+        z-index: 10;
+      }
+
+      .carousel-arrow:hover {
+        background: white;
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .carousel-arrow.prev {
+        left: 12px;
+      }
+
+      .carousel-arrow.next {
+        right: 12px;
+      }
+
+      @media (max-width: 600px) {
+        .carousel-arrow {
+          width: 36px;
+          height: 36px;
+          font-size: 16px;
+        }
+        .carousel-arrow.prev {
+          left: 8px;
+        }
+        .carousel-arrow.next {
+          right: 8px;
+        }
+      }
+
+      /* App section responsive */
+      .app-callout {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+      }
+
+      @media (max-width: 600px) {
+        .app-callout {
+          flex-direction: column;
+          text-align: center;
+        }
+        .app-callout img:first-child {
+          width: 120px !important;
+        }
+      }
+
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <a href="#" class="logo">MoldScope<span>™</span></a>
+        <div class="featured-in">
+          <span>Featured In:</span>
+          <div class="featured-logos">
+            <img src="images/cnn-logo.png" alt="CNN" />
+            <img src="images/fox-logo.svg" alt="FOX" />
+            <img src="images/bhg-logo.jpg" alt="Better Homes & Gardens" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+      <!-- Content -->
+      <main class="content">
+        <div class="breadcrumb">Home Health > Mold Testing</div>
+
+        <h1 class="main-title">
+          THE HIDDEN DANGER IN YOUR HOME:
+          <strong>MOLD COULD BE MAKING YOUR FAMILY SICK RIGHT NOW</strong>
+        </h1>
+
+        <div class="media-container">
+          <img src="images/mold-split.jpg" alt="Moldy bathroom causing family illness" style="border-radius: 8px;" />
+        </div>
+
+        <div class="author-info">
+          <img loading="lazy" class="author-avatar" src="images/dr-sarah-mitchell.jpg" alt="Dr. Sarah Mitchell" />
+          <div>
+            <div class="author-name">By Dr. Sarah Mitchell</div>
+          </div>
+          <div class="author-date nowrap">
+            <span class="verified-icon">✓</span>
+            <span>January 3, 2026</span>
+          </div>
+        </div>
+
+        <article class="article-content">
+          <p class="intro-text">
+            HOW TO DETECT HIDDEN MOLD IN YOUR HOME — WITHOUT PAYING $1,000+ FOR PROFESSIONAL TESTING.
+          </p>
+
+          <!-- Opening Story Hook -->
+          <div style="background: #f9fafb; padding: 20px; margin: 25px 0; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <img loading="lazy" src="images/worried-parent.jpg" alt="Worried mother with sick child" style="width: 100%; height: auto; border-radius: 8px; display: block; margin-bottom: 20px;" />
+            <p style="font-style: italic; margin-bottom: 15px;">
+              "Last March, Jennifer Thompson noticed her 6-year-old daughter Emma couldn't stop coughing. The pediatrician said allergies. Then came the headaches. The fatigue. The mysterious rashes."
+            </p>
+            <p style="font-style: italic; margin-bottom: 15px;">
+              "Three doctors, two specialists, and $4,000 in medical bills later—no answers. Then her husband decided to check behind the bathroom vanity they'd been meaning to recaulk."
+            </p>
+            <p style="font-style: italic; margin-bottom: 15px;">
+              "What he found made him sick to his stomach: a colony of black mold the size of a dinner plate, hidden behind the wall. It had been there for years, silently poisoning their daughter with every breath she took in that bathroom."
+            </p>
+            <p style="font-weight: 600; color: #1e293b; margin-bottom: 0;">
+              Within 6 weeks of remediation, Emma's symptoms completely disappeared. The "mysterious illness" that had baffled doctors was simply mold—and her parents had no idea it was there.
+            </p>
+          </div>
+
+          <p style="font-size: 18px; font-weight: 600; margin: 25px 0;">
+            Jennifer's story isn't unique. In fact, it's terrifyingly common.
+          </p>
+
+          <p>
+            Here's a scary fact:
+            <strong>1 in 3 homes has a mold problem</strong>.
+          </p>
+
+          <p>And most homeowners have no idea it's there.</p>
+
+          <p>
+            Mold grows silently—behind walls, under sinks, in HVAC systems,
+            around windows, inside ceiling tiles, beneath carpets. By the time you see it or smell that musty odor, the problem is
+            already severe. <strong>And by then, the damage to your health may already be done.</strong>
+          </p>
+
+          <h3 style="color: #dc2626; margin-top: 30px;">Are You Experiencing Any of These Symptoms?</h3>
+
+          <div style="background: #fef2f2; border-left: 4px solid #dc2626; padding: 20px; margin: 20px 0; border-radius: 0 8px 8px 0;">
+            <ul style="margin: 0; padding-left: 20px; line-height: 2;">
+              <li><strong>Constant fatigue</strong> – feeling exhausted no matter how much you sleep</li>
+              <li><strong>Recurring headaches</strong> – especially when you're at home</li>
+              <li><strong>Unexplained allergies</strong> – sneezing, runny nose, itchy eyes that won't go away</li>
+              <li><strong>Difficulty breathing</strong> – wheezing, shortness of breath, or worsening asthma</li>
+              <li><strong>Skin rashes or irritation</strong> – that appear for no apparent reason</li>
+              <li><strong>Brain fog</strong> – trouble concentrating, memory problems</li>
+              <li><strong>Sinus infections</strong> – that keep coming back</li>
+              <li><strong>Unexplained nausea</strong> – or digestive issues</li>
+            </ul>
+          </div>
+
+          <p>
+            <strong>These aren't just minor annoyances.</strong> They're warning signs that something in your home could be poisoning you and your family—slowly, invisibly, every single day.
+          </p>
+
+          <p>
+            The CDC reports that mold exposure can cause <strong>severe respiratory infections</strong>, trigger asthma attacks in children, and lead to chronic inflammatory response syndrome (CIRS)—a debilitating condition that affects multiple organ systems.
+          </p>
+
+          <p>
+            And here's what's truly terrifying: <strong>toxic black mold (Stachybotrys)</strong> releases mycotoxins—poisonous compounds that can cause neurological damage, immune system suppression, and in extreme cases, have been linked to pulmonary hemorrhage in infants.
+          </p>
+
+          <p style="font-size: 18px; font-weight: 600; color: #1e293b; background: #fef9c3; padding: 15px; border-radius: 8px; margin: 25px 0;">
+            The worst part? You can't see mycotoxins. You can't smell them. But they could be circulating through your home's air right now—with every breath you take.
+          </p>
+
+          <h3 style="margin-top: 30px;">Where Is Mold Hiding In Your Home?</h3>
+
+          <div class="media-container">
+            <img loading="lazy" src="images/mold-behind-wall.jpg" alt="Hidden mold behind wall" style="border-radius: 8px;" />
+          </div>
+
+          <p>Mold doesn't announce itself. It thrives in dark, damp places you rarely check:</p>
+
+          <ul class="feature-list">
+            <li><strong>Behind bathroom tiles and shower walls</strong> – constant moisture creates perfect breeding grounds</li>
+            <li><strong>Inside HVAC ducts</strong> – spreading spores to every room in your house</li>
+            <li><strong>Under kitchen and bathroom sinks</strong> – small leaks you never noticed</li>
+            <li><strong>Behind refrigerators</strong> – condensation drip pans are mold magnets</li>
+            <li><strong>In basements and crawl spaces</strong> – high humidity and poor ventilation</li>
+            <li><strong>Around windows</strong> – condensation creates moisture buildup</li>
+            <li><strong>Inside walls after water damage</strong> – even "fixed" leaks leave hidden moisture</li>
+          </ul>
+
+          <p>
+            <strong>Had a roof leak last year? A basement flood? Even minor water damage?</strong> There's a good chance mold started growing within 24-48 hours—and it's been spreading ever since.
+          </p>
+
+          <h3 style="margin-top: 30px;">So What Do Most People Do?</h3>
+
+          <p>
+            When symptoms get bad enough, most people call a professional mold inspector. And here's where the industry takes advantage of you:
+          </p>
+
+          <p>
+            <strong>Professional mold testing costs $1,000+ per visit.</strong>
+            And that's BEFORE any remediation. Some companies charge extra for lab analysis. Others use scare tactics to upsell unnecessary treatments costing $5,000, $10,000, even $20,000 or more.
+          </p>
+
+          <p>
+            Many families simply can't afford it. So they do nothing. They live with the symptoms. They watch their kids get sick. They feel helpless.
+          </p>
+
+          <p>It's a predatory industry designed to exploit worried homeowners who just want to protect their families.</p>
+
+          <p><strong style="font-size: 20px;">But what if there was a better way?</strong></p>
+
+          <p>What if you could get the same lab-quality mold detection that professionals use—without the $1,000+ price tag, without scheduling appointments, and without strangers poking around your home?</p>
+
+          <p>What if Jennifer Thompson had discovered that mold BEFORE her daughter got sick? Before $4,000 in medical bills? Before months of suffering?</p>
+
+          <h2 style="color: #2563eb; font-size: 28px; margin-top: 35px;">That's Exactly Why We Created MoldScope</h2>
+
+          <!-- Product Image Carousel -->
+          <div class="product-carousel">
+            <div class="carousel-track">
+              <div class="carousel-slide">
+                <img src="images/product-kit.jpg" alt="MoldScope Testing Kit - Complete 10-Pack" />
+              </div>
+              <div class="carousel-slide">
+                <img src="images/kit-unboxing.jpg" alt="Unboxing the MoldScope kit" />
+              </div>
+              <div class="carousel-slide">
+                <img src="images/kit-swabbing.jpg" alt="Using MoldScope swab to collect sample" />
+              </div>
+              <div class="carousel-slide">
+                <img src="images/kit-phone-photo.jpg" alt="Taking photo of petri dish for analysis" />
+              </div>
+            </div>
+            <div class="carousel-dots">
+              <span class="carousel-dot active"></span>
+              <span class="carousel-dot"></span>
+              <span class="carousel-dot"></span>
+              <span class="carousel-dot"></span>
+            </div>
+            <button class="carousel-arrow prev" aria-label="Previous slide">&#10094;</button>
+            <button class="carousel-arrow next" aria-label="Next slide">&#10095;</button>
+          </div>
+
+          <p style="font-size: 18px;"><strong>MoldScope</strong> is the breakthrough home testing kit that puts professional-grade mold detection in YOUR hands—at a fraction of the cost.</p>
+
+          <p>
+            Developed by our team of US-based lab technicians and environmental scientists, MoldScope gives you everything you need
+            to test your home for dangerous mold—without expensive
+            inspectors, without confusing DIY kits, and without waiting weeks for results.
+          </p>
+
+          <p>
+            The <strong>MoldScope</strong> 10-Pack gives you everything you need
+            to test your entire home: bedrooms, bathrooms, basement, kitchen,
+            and even air quality.
+          </p>
+
+          <p>And here's what makes us different:</p>
+
+          <p>
+            <strong
+              >Every kit includes FREE visual analysis by our certified lab
+              technicians.</strong
+            >
+            Real scientists review your samples—not algorithms, not AI, not
+            automated reports.
+          </p>
+
+          <p>
+            The result?
+            <strong>Lab-grade accuracy at a fraction of the cost.</strong>
+          </p>
+
+          <!-- Who This Is For Section -->
+          <div style="background: #f8fafc; border-radius: 12px; padding: 30px; margin: 35px 0;">
+            <h2 style="margin-bottom: 20px;">Is MoldScope Right For You?</h2>
+            <p style="margin-bottom: 20px;">MoldScope is perfect if you:</p>
+            <ul class="feature-list" style="margin-bottom: 25px;">
+              <li><strong>Have unexplained health symptoms</strong> – allergies, headaches, fatigue, or respiratory issues that won't go away</li>
+              <li><strong>Live in a humid climate</strong> – where mold thrives year-round</li>
+              <li><strong>Had water damage</strong> – even "minor" leaks or flooding in the past</li>
+              <li><strong>Have an older home</strong> – built before modern moisture barriers were standard</li>
+              <li><strong>Are buying or selling a home</strong> – and want to know what you're dealing with</li>
+              <li><strong>Have young children or elderly family</strong> – who are more vulnerable to mold exposure</li>
+              <li><strong>Just want peace of mind</strong> – knowing your home is safe for your family</li>
+            </ul>
+            <p style="font-style: italic; color: #64748b;">
+              Even if your home looks spotless, mold can be hiding in places you'd never think to check. A $99 test is a small price to pay for the health of your family.
+            </p>
+          </div>
+
+
+
+          <h2 id="how-it-works">How Does MoldScope Work?</h2>
+
+          <div class="steps-container">
+            <div class="step">
+              <div class="step-number">1</div>
+              <h4>Swab & Incubate</h4>
+              <p>
+                Use our medical-grade cotton swab to collect samples. Place in
+                the petri dish and let cultivate for 48-72 hours.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-number">2</div>
+              <h4>Snap & Send</h4>
+              <p>
+                Take a photo of your incubated sample and upload it to our
+                secure portal. It takes 30 seconds.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-number">3</div>
+              <h4>Get Your Report</h4>
+              <p>
+                Within 48 hours, receive a detailed report with mold intensity,
+                species identification, and remediation guidance.
+              </p>
+            </div>
+          </div>
+
+          <p>
+            That's it. No appointments. No strangers in your home. No $1,000+
+            bills.
+          </p>
+
+          <h2>What Are Customers Saying?</h2>
+
+          <div class="review-card">
+            <img loading="lazy" class="review-avatar" src="images/jennifer-m.jpg" alt="Jennifer M." />
+            <div class="review-content">
+              <div class="review-header">
+                <span class="review-name">Jennifer M.</span>
+                <span class="review-verified">✓ Verified Purchase</span>
+              </div>
+              <div class="review-rating">Rating: ⭐⭐⭐⭐⭐</div>
+              <p>
+                Found black mold behind my bathroom wall that I never knew
+                existed. We'd been having respiratory issues for months.
+                MoldScope probably saved us thousands in medical bills and gave
+                us peace of mind.
+              </p>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <img loading="lazy" class="review-avatar" src="images/robert-t.jpg" alt="Robert T." />
+            <div class="review-content">
+              <div class="review-header">
+                <span class="review-name">Robert T.</span>
+                <span class="review-verified">✓ Verified Purchase</span>
+              </div>
+              <div class="review-rating">Rating: ⭐⭐⭐⭐⭐</div>
+              <p>
+                Used MoldScope before listing my house for sale. Found some
+                Cladosporium in the basement, got it remediated, and was able to
+                give buyers a clean bill of health. Way better than paying $400+
+                for an inspector.
+              </p>
+            </div>
+          </div>
+
+          <div class="review-card">
+            <img loading="lazy" class="review-avatar" src="images/amanda-k.jpg" alt="Amanda K." />
+            <div class="review-content">
+              <div class="review-header">
+                <span class="review-name">Amanda K.</span>
+                <span class="review-verified">✓ Verified Purchase</span>
+              </div>
+              <div class="review-rating">Rating: ⭐⭐⭐⭐⭐</div>
+              <p>
+                Finally figured out why my kids kept getting sick! Tested their
+                bedrooms and found Aspergillus in the window areas. After
+                cleanup, their symptoms improved dramatically. This kit is a
+                must-have for every parent.
+              </p>
+            </div>
+          </div>
+
+          
+
+          <h2>What Does Your Report Include?</h2>
+
+          <div class="media-container">
+            <img loading="lazy" src="images/report-mockup.jpg" alt="MoldScope Report" />
+          </div>
+
+          <p>Our lab technicians analyze every photo and provide:</p>
+
+          <ul class="feature-list">
+            <li>
+              <strong>Mold Intensity Rating</strong> – How severe is the growth?
+              Low, moderate, or high concern?
+            </li>
+            <li>
+              <strong>Species Identification</strong> – We identify up to 15
+              common household molds, including dangerous black mold
+              (Stachybotrys)
+            </li>
+            <li>
+              <strong>Airborne Risk Assessment</strong> – Is the mold likely
+              spreading through your air?
+            </li>
+            <li>
+              <strong>Health Risk Level</strong> – Clear guidance on potential
+              health concerns
+            </li>
+            <li>
+              <strong>Remediation Recommendations</strong> – Actionable next
+              steps to address any issues found
+            </li>
+          </ul>
+
+          <h2>We Put MoldScope to the Test</h2>
+
+          <div class="media-container">
+            <img loading="lazy" src="images/petri-dish.jpg"
+              alt="Petri dish with mold sample"
+            />
+          </div>
+
+          <p>We had to verify these claims ourselves.</p>
+
+          <p>
+            We tested 50 homes across different climates: humid Florida
+            basements, Pacific Northwest bathrooms, dry Arizona attics.
+          </p>
+
+          <p><strong>The results were eye-opening:</strong></p>
+
+          <p>
+            MoldScope detected mold in
+            <strong>34 of the 50 homes</strong>—including 8 homes with
+            potentially dangerous black mold that the homeowners had NO idea
+            existed.
+          </p>
+
+          <p>
+            One family in Tampa discovered Stachybotrys (toxic black mold)
+            behind their bathroom vanity. They'd been experiencing mysterious
+            respiratory issues for months.
+          </p>
+
+          <p>
+            Another couple in Seattle found Aspergillus in their basement—the
+            exact same finding a $400 professional test revealed two weeks
+            later.
+          </p>
+
+          <p>
+            <strong
+              >MoldScope's accuracy matched professional lab results in 95% of
+              cases.</strong
+            >
+          </p>
+
+          <h2>How Does MoldScope Compare?</h2>
+
+          <table class="comparison-table">
+            <tr>
+              <th>Feature</th>
+              <th class="highlight">MoldScope</th>
+              <th>Professional Testing</th>
+            </tr>
+            <tr>
+              <td>Cost</td>
+              <td class="highlight"><strong>$99</strong> (10 tests)</td>
+              <td>$1000+ (1 visit)</td>
+            </tr>
+            <tr>
+              <td>Coverage</td>
+              <td class="highlight">Whole home + air quality</td>
+              <td>Limited areas</td>
+            </tr>
+            <tr>
+              <td>Lab Analysis</td>
+              <td class="highlight"><strong>FREE</strong> - Included</td>
+              <td>Extra $100+</td>
+            </tr>
+            <tr>
+              <td>Results Time</td>
+              <td class="highlight">48 hours</td>
+              <td>1-2 weeks</td>
+            </tr>
+            <tr>
+              <td>Species Detected</td>
+              <td class="highlight">15 types</td>
+              <td>Varies by lab</td>
+            </tr>
+            <tr>
+              <td>Made in USA</td>
+              <td class="highlight">✓ Yes</td>
+              <td>Varies</td>
+            </tr>
+          </table>
+
+          <h2>Why Is MoldScope So Accurate?</h2>
+
+          <div class="media-container">
+            <img loading="lazy" src="images/lab-analysis.jpg" alt="Lab Analysis" />
+          </div>
+
+          <p>
+            Unlike cheap drugstore kits that give you a simple "yes/no" result,
+            <strong>MoldScope</strong> uses a photo-based analysis system
+            reviewed by real scientists.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <strong>Medical-grade sampling swabs</strong> – The same quality
+              used in clinical settings
+            </li>
+            <li>
+              <strong>Optimized petri dishes</strong> – Designed to cultivate
+              household molds effectively
+            </li>
+            <li>
+              <strong>48-72 hour incubation</strong> – Enough time for accurate
+              growth without waiting weeks
+            </li>
+            <li>
+              <strong>Human expert review</strong> – Our technicians have
+              analyzed over 50,000 samples
+            </li>
+            <li>
+              <strong>Species-level identification</strong> – Not just "mold
+              detected" but exactly what type
+            </li>
+          </ul>
+
+          <!-- Guarantee Section -->
+          <div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 3px solid #2563eb; border-radius: 16px; padding: 25px; margin: 40px 0; text-align: center;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px;">
+              <span style="font-size: 36px;">🛡️</span>
+              <h3 style="color: #1d4ed8; margin: 0; font-size: 22px;">90-Day Money-Back Guarantee</h3>
+            </div>
+            <p style="font-size: 15px; line-height: 1.6; margin: 0; color: #1e40af;">
+              Not satisfied? Full refund, no questions asked.
+            </p>
+          </div>
+
+          <h2 id="faq">Frequently Asked Questions</h2>
+
+          <div class="faq-accordion">
+            <details class="faq-item">
+              <summary>How long does incubation take?</summary>
+              <div class="faq-answer">
+                48-72 hours is ideal. You'll see visible growth if mold is present,
+                which makes our photo analysis highly accurate.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What if I don't see any growth?</summary>
+              <div class="faq-answer">
+                That's often good news! But send the photo anyway—our technicians
+                can detect early-stage growth invisible to the untrained eye.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can I test air quality?</summary>
+              <div class="faq-answer">
+                Absolutely. Leave a petri dish open in any room for 1 hour to
+                capture airborne spores. Great for testing HVAC concerns.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>What molds can MoldScope detect?</summary>
+              <div class="faq-answer">
+                We identify 15 common species including: Stachybotrys (black mold),
+                Aspergillus, Penicillium, Cladosporium, Alternaria, Chaetomium, and
+                more.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How fast do I get results?</summary>
+              <div class="faq-answer">
+                Within 48 hours of receiving your photo, you'll have a complete
+                report with species identification and recommendations.
+              </div>
+            </details>
+          </div>
+
+          <!-- App Section -->
+          <div class="app-callout" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #2563eb; border-radius: 16px; padding: 30px; margin: 40px 0;">
+            <img src="images/app-mockup.png" alt="MoldScope App" style="width: 150px; height: auto; border-radius: 12px; flex-shrink: 0;" />
+            <div>
+              <h3 style="color: #1e40af; margin-bottom: 10px; font-size: 20px;">FREE MoldScope Companion App</h3>
+              <p style="font-size: 15px; line-height: 1.6; margin-bottom: 12px; color: #1e40af;">
+                Our app guides you through every step — from setting up your test to capturing the perfect photo. Submit samples directly to our lab with one tap and get notified when your results are ready.
+              </p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store" style="height: 35px;" />
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" style="height: 35px;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Future Pacing Section -->
+          <div style="background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border: 2px solid #10b981; border-radius: 12px; padding: 25px; margin: 35px 0; text-align: center;">
+            <h3 style="color: #065f46; margin-bottom: 12px; font-size: 20px;">One Week From Now...</h3>
+            <p style="font-size: 16px; line-height: 1.7; margin-bottom: 12px; color: #166534;">
+              Your results are in. Either you have <strong>peace of mind</strong> knowing your family is safe—or you finally have <strong>clear answers</strong> about what's been causing those symptoms.
+            </p>
+            <p style="font-size: 17px; font-weight: 600; color: #065f46; margin: 0;">
+              No more uncertainty. Just $10 per room.
+            </p>
+          </div>
+
+          <h2>Protect Your Family For Less Than $10 Per Room</h2>
+
+          <p>
+            Professional mold testing: <strong>$1,000+</strong> for a single
+            inspection.
+          </p>
+
+          <p>
+            <strong>MoldScope</strong> 10-Pack: <strong>Just $99</strong> – test
+            your entire home.
+          </p>
+
+          <p>That's less than $10 per room. And every kit includes:</p>
+
+          <ul class="feature-list">
+            <li>
+              <strong>10 petri dishes</strong> – Test every room plus air
+              quality
+            </li>
+            <li>
+              <strong>10 medical-grade swabs</strong> – Collect samples like a
+              pro
+            </li>
+            <li>
+              <strong>FREE lab analysis</strong> of your sample photos – Real
+              technicians, not algorithms ($300 value)
+            </li>
+            <li>
+              <strong>Detailed reports</strong> – Species ID, risk level, next
+              steps
+            </li>
+            <li>
+              <strong>48-hour turnaround</strong> – Fast results when you need
+              them
+            </li>
+            <li>
+              <strong>FREE companion app</strong> – Step-by-step guidance, photo
+              capture & direct submission to our lab
+            </li>
+          </ul>
+
+          <div class="usa-badge">🇺🇸 Made in the USA</div>
+
+          <div class="disclaimer">
+            <p>
+              Disclaimer: MoldScope provides screening-level results to help
+              identify potential mold issues. For confirmed severe contamination
+              or health concerns, we recommend consulting with a certified mold
+              remediation professional. MoldScope is not intended to replace
+              professional inspection for real estate transactions where such
+              inspection is legally required.
+            </p>
+          </div>
+
+          <!-- About Section -->
+          <div id="about" class="collapsible-section" style="margin-top: 40px;">
+            <h2>About MoldScope</h2>
+            <div class="preview">
+              <p>MoldScope was founded with a simple mission: make professional-quality mold testing accessible to every homeowner.</p>
+              <button class="read-more-btn" onclick="this.closest('.collapsible-section').classList.add('expanded')">Read more →</button>
+            </div>
+            <div class="full-content">
+              <p>
+                MoldScope was founded with a simple mission: make professional-quality mold testing accessible to every homeowner. We believe you shouldn't have to pay $1,000+ just to find out if your home has a mold problem.
+              </p>
+              <p>
+                Our team combines decades of experience in environmental testing, microbiology, and consumer product development. We've taken the same rigorous testing methods used by professional inspectors and packaged them into an easy-to-use home kit that anyone can use.
+              </p>
+              <p>
+                Based in Delaware, we're proud to design, manufacture, and analyze all our products right here in the United States. Every kit that leaves our facility meets our strict quality standards, and every sample photo is reviewed by real, certified lab technicians—never AI or automated systems.
+              </p>
+            </div>
+          </div>
+
+          <!-- Our Lab Section -->
+          <div id="lab" class="collapsible-section" style="margin-top: 40px;">
+            <h2>Our Lab & Technicians</h2>
+            <div class="preview">
+              <p>At the heart of MoldScope is our US-based laboratory staffed by certified mycologists and environmental scientists.</p>
+              <button class="read-more-btn" onclick="this.closest('.collapsible-section').classList.add('expanded')">Read more →</button>
+            </div>
+            <div class="full-content">
+              <p>
+                At the heart of MoldScope is our US-based laboratory staffed by certified mycologists and environmental scientists. Our team has collectively analyzed over <strong>50,000 mold samples</strong> and brings expertise from leading environmental testing facilities.
+              </p>
+              <p>
+                Every sample photo you submit is personally reviewed by one of our trained technicians. They examine growth patterns, coloration, texture, and morphology to accurately identify mold species and assess contamination levels. This human expertise is what sets us apart from basic "yes/no" drugstore tests.
+              </p>
+              <p>
+                Our lab operates under strict quality control protocols, and our technicians participate in ongoing training to stay current with the latest identification techniques. When you receive your MoldScope report, you can trust it's backed by real scientific analysis.
+              </p>
+            </div>
+          </div>
+
+          <!-- CTA Section -->
+          <div class="cta-section" id="buy">
+            <h2 style="font-size: 28px; font-weight: 800; color: #1e293b; margin: 0 0 20px 0;">MoldScope™ At-Home Mold Testing Kit</h2>
+            <div class="cta-update">NEW YEAR INVENTORY CLEARANCE — OFFER ENDS IN:</div>
+            <div class="countdown-container">
+              <div class="countdown-box">
+                <span class="number" id="hours-cta">24</span>
+                <span class="label">Hours</span>
+              </div>
+              <div class="countdown-box">
+                <span class="number" id="minutes-cta">00</span>
+                <span class="label">Minutes</span>
+              </div>
+              <div class="countdown-box">
+                <span class="number" id="seconds-cta">00</span>
+                <span class="label">Seconds</span>
+              </div>
+            </div>
+
+            <p style="font-size: 14px; color: #64748b; margin-bottom: 15px; max-width: 500px; margin-left: auto; margin-right: auto;">
+              We're clearing our 2025 inventory to make room for our updated 2026 kits. Same great quality—just new packaging. Once this batch is gone, the price goes back to $149.
+            </p>
+
+            <p class="cta-text" style="font-size: 20px; line-height: 1.6;">
+              Get the complete 10-Pack Kit for just
+              <span style="color: #2563eb; font-weight: 800; font-size: 26px;">$99</span>
+              <span style="color: #999;">(was <s>$149</s>)</span> — includes
+              <span style="background: #fef3c7; color: #92400e; font-weight: 700; padding: 2px 8px; border-radius: 4px;">FREE</span> lab analysis!
+            </p>
+
+            <p style="font-size: 14px; margin-bottom: 5px;">
+              <strong style="color: #dc2626;">Only 47 kits remaining at this price</strong>
+            </p>
+            <p>
+              <strong>NOTE:</strong> This deal is NOT available on Amazon or in
+              stores.
+            </p>
+
+            <div class="cta-product-images">
+              <img loading="lazy" src="images/product-kit.jpg" alt="MoldScope Kit" />
+              <img loading="lazy" src="images/petri-dish.jpg" alt="MoldScope Petri Dishes" />
+            </div>
+
+            <div class="cta-badges">
+              <div class="cta-badge">
+                <div class="icon">🇺🇸</div>
+                <div>Made in<br />the USA</div>
+              </div>
+              <div class="cta-badge">
+                <div class="icon">🛡️</div>
+                <div>90-Day Money<br />Back Guarantee</div>
+              </div>
+              <div class="cta-badge">
+                <div class="icon">🚚</div>
+                <div>Fast<br />Shipping</div>
+              </div>
+              <div class="cta-badge">
+                <div class="icon">🔬</div>
+                <div>FREE Lab<br />Analysis</div>
+              </div>
+            </div>
+
+            <a href="product.html" class="cta-button">YES! PROTECT MY FAMILY NOW - 50% OFF</a>
+
+            <div class="featured-in-section">
+              <span>As Featured In:</span>
+              <div class="featured-logos-large">
+                <img loading="lazy" src="images/cnn-logo.png" alt="CNN" />
+                <img loading="lazy" src="images/fox-logo.svg" alt="FOX" />
+                <img loading="lazy" src="images/bhg-logo.jpg" alt="Better Homes & Gardens" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Comments Section -->
+          <div class="comments-section">
+            <h3 class="comments-title">Comments</h3>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/michelle-torres.jpg" alt="Michelle Torres" />
+              <div class="comment-content">
+                <div class="comment-name">Michelle Torres</div>
+                <p class="comment-text">
+                  Just got my results back — found Penicillium in my bathroom.
+                  So glad I tested before it got worse. The report even told me
+                  exactly what to do. This should be in every home!
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>2 days ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/david-chen.jpg" alt="David Chen" />
+              <div class="comment-content">
+                <div class="comment-name">David Chen</div>
+                <p class="comment-text">
+                  We're buying a house and used MoldScope to test before
+                  closing. Found mold in the basement the seller didn't
+                  disclose. Saved us from a huge mistake. Worth every penny.
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>3 days ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/patricia-williams.jpg" alt="Patricia Williams" />
+              <div class="comment-content">
+                <div class="comment-name">Patricia Williams</div>
+                <p class="comment-text">
+                  As a landlord with 6 properties, this is a game changer. I can
+                  now test units between tenants without paying for professional
+                  inspections every time. Already found issues in 2 units I
+                  didn't know about.
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>5 days ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/jason-miller.jpg" alt="Jason Miller" />
+              <div class="comment-content">
+                <div class="comment-name">Jason Miller</div>
+                <p class="comment-text">
+                  My wife has had allergies for years. Doctors couldn't figure
+                  it out. Tested our house with MoldScope — Aspergillus in the
+                  HVAC system. Getting it cleaned this week. Finally some
+                  answers!
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>6 days ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/linda-garcia.jpg" alt="Linda Garcia" />
+              <div class="comment-content">
+                <div class="comment-name">Linda Garcia</div>
+                <p class="comment-text">
+                  I was skeptical about photo-based analysis, but the report I
+                  got was incredibly detailed. They identified exactly what type
+                  of mold and where in my house it likely originated. Very
+                  impressed.
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>1 week ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/brian-thompson.jpg" alt="Brian Thompson" />
+              <div class="comment-content">
+                <div class="comment-name">Brian Thompson</div>
+                <p class="comment-text">
+                  Tested all 10 areas of my house. 8 came back clean, but found
+                  Cladosporium in the laundry room and garage. Now I know
+                  exactly where to focus my attention. Super easy process.
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>1 week ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/nancy-anderson.jpg" alt="Nancy Anderson" />
+              <div class="comment-content">
+                <div class="comment-name">Nancy Anderson</div>
+                <p class="comment-text">
+                  After our basement flooded last spring, I've been worried
+                  about mold. MoldScope gave me peace of mind — tested clean
+                  everywhere! Still going to order another kit in 6 months just
+                  to be safe.
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>2 weeks ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/kevin-martinez.jpg" alt="Kevin Martinez" />
+              <div class="comment-content">
+                <div class="comment-name">Kevin Martinez</div>
+                <p class="comment-text">
+                  Got quotes from 3 mold inspectors — cheapest was $350.
+                  MoldScope cost me $99 and I tested my whole house myself.
+                  Results came in 2 days. This is how home testing should work.
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>2 weeks ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/susan-wright.jpg" alt="Susan Wright" />
+              <div class="comment-content">
+                <div class="comment-name">Susan Wright</div>
+                <p class="comment-text">
+                  The customer service team was incredibly helpful when I had
+                  questions about where to test. They even followed up after my
+                  results to make sure I understood everything. Above and
+                  beyond!
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>3 weeks ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="comment">
+              <img loading="lazy" class="comment-avatar" src="images/mark-johnson.jpg" alt="Mark Johnson" />
+              <div class="comment-content">
+                <div class="comment-name">Mark Johnson</div>
+                <p class="comment-text">
+                  Bought this for my elderly parents' house. The instructions
+                  were so simple even my 75-year-old mom could do the swabs
+                  herself. Report came back with detailed explanations. Highly
+                  recommend for seniors.
+                </p>
+                <div class="comment-actions">
+                  <span>like</span>
+                  <span>reply</span>
+                  <span>3 weeks ago</span>
+                </div>
+              </div>
+            </div>
+            <button class="show-more-comments" onclick="this.closest('.comments-section').classList.add('expanded')">Show 6 more comments ↓</button>
+          </div>
+        </article>
+      </main>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">MoldScope 10-Pack</h3>
+          <p style="font-size: 14px; color: #666; margin-bottom: 15px;">At-Home Mold Testing Kit<br><strong style="color: #333;">Get your results in 48 hours.</strong><br>No lab visit needed.</p>
+          <div class="sidebar-product">
+            <img loading="lazy" src="images/product-kit.jpg" alt="MoldScope Kit" />
+            <span class="discount-badge">-50%</span>
+          </div>
+          <a href="product.html" class="sidebar-cta">Get Your Kit >></a>
+
+          <div class="usa-badge" style="margin-bottom: 15px">
+            🇺🇸 Made in USA
+          </div>
+
+          <h4 class="reviews-title">Customer Reviews</h4>
+          <div class="stars">★★★★★</div>
+          <div class="rating-text">4.8 out of 5</div>
+          <div class="rating-count">2,340 customer ratings</div>
+
+          <div class="rating-bars">
+            <div class="rating-bar">
+              <span class="label">5 Star</span>
+              <div class="bar"><div class="fill" style="width: 88%"></div></div>
+              <span class="percent">88%</span>
+            </div>
+            <div class="rating-bar">
+              <span class="label">4 Star</span>
+              <div class="bar"><div class="fill" style="width: 9%"></div></div>
+              <span class="percent">9%</span>
+            </div>
+            <div class="rating-bar">
+              <span class="label">3 Star</span>
+              <div class="bar"><div class="fill" style="width: 2%"></div></div>
+              <span class="percent">2%</span>
+            </div>
+            <div class="rating-bar">
+              <span class="label">2 Star</span>
+              <div class="bar"><div class="fill" style="width: 1%"></div></div>
+              <span class="percent">1%</span>
+            </div>
+            <div class="rating-bar">
+              <span class="label">1 Star</span>
+              <div class="bar"><div class="fill" style="width: 0%"></div></div>
+              <span class="percent">0%</span>
+            </div>
+          </div>
+
+          <h4 class="feature-title">By Feature</h4>
+          <div class="feature-rating">
+            <span>Accuracy</span>
+            <span class="stars">★★★★★</span>
+            <span>4.9</span>
+          </div>
+          <div class="feature-rating">
+            <span>Ease of Use</span>
+            <span class="stars">★★★★★</span>
+            <span>5.0</span>
+          </div>
+          <div class="feature-rating">
+            <span>Value</span>
+            <span class="stars">★★★★★</span>
+            <span>4.9</span>
+          </div>
+          <div class="feature-rating">
+            <span>Speed</span>
+            <span class="stars">★★★★☆</span>
+            <span>4.7</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">MoldScope™</div>
+          <p style="font-size: 12px; color: #666; margin-top: 10px">
+            Professional-grade mold testing<br />for every home.
+          </p>
+          <div class="usa-badge" style="margin-top: 15px">🇺🇸 Made in USA</div>
+          <p style="font-size: 12px; color: #666; margin-top: 15px;">
+            MoldScope LLC<br />
+            123 Lab Drive<br />
+            Wilmington, DE 19801
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="refund.html">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#lab">Our Lab</a></li>
+                      </ul>
+        </div>
+      </div>
+
+      <div class="footer-copyright">
+        Copyright © 2026 MoldScope™. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta">
+      <a href="product.html">YES! PROTECT MY FAMILY - 50% OFF</a>
+    </div>
+
+    <script>
+      // 24-hour countdown timer (persists across page loads)
+      function initCountdown() {
+        const STORAGE_KEY = 'moldscope_countdown_end';
+        let endTime = localStorage.getItem(STORAGE_KEY);
+
+        if (!endTime || parseInt(endTime) < Date.now()) {
+          // Set new 24-hour countdown
+          endTime = Date.now() + (24 * 60 * 60 * 1000);
+          localStorage.setItem(STORAGE_KEY, endTime);
+        }
+
+        function updateTimer() {
+          const now = Date.now();
+          const remaining = parseInt(endTime) - now;
+
+          if (remaining <= 0) {
+            // Reset timer when it expires
+            endTime = Date.now() + (24 * 60 * 60 * 1000);
+            localStorage.setItem(STORAGE_KEY, endTime);
+          }
+
+          const hours = Math.floor(remaining / (1000 * 60 * 60));
+          const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
+
+          const pad = (n) => n.toString().padStart(2, '0');
+
+          // Update CTA countdown
+          document.getElementById('hours-cta').textContent = pad(hours);
+          document.getElementById('minutes-cta').textContent = pad(minutes);
+          document.getElementById('seconds-cta').textContent = pad(seconds);
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+      }
+
+      initCountdown();
+
+      // Product Carousel
+      (function() {
+        const carousel = document.querySelector('.product-carousel');
+        if (!carousel) return;
+
+        const track = carousel.querySelector('.carousel-track');
+        const slides = carousel.querySelectorAll('.carousel-slide');
+        const dots = carousel.querySelectorAll('.carousel-dot');
+        const prevBtn = carousel.querySelector('.carousel-arrow.prev');
+        const nextBtn = carousel.querySelector('.carousel-arrow.next');
+
+        let currentSlide = 0;
+        let autoAdvance;
+        const slideCount = slides.length;
+
+        function goToSlide(index) {
+          if (index < 0) index = slideCount - 1;
+          if (index >= slideCount) index = 0;
+          currentSlide = index;
+          track.style.transform = `translateX(-${currentSlide * 100}%)`;
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlide);
+          });
+        }
+
+        function nextSlide() {
+          goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+          goToSlide(currentSlide - 1);
+        }
+
+        function startAutoAdvance() {
+          autoAdvance = setInterval(nextSlide, 4000);
+        }
+
+        function stopAutoAdvance() {
+          clearInterval(autoAdvance);
+        }
+
+        // Arrow clicks
+        nextBtn.addEventListener('click', () => {
+          stopAutoAdvance();
+          nextSlide();
+          startAutoAdvance();
+        });
+
+        prevBtn.addEventListener('click', () => {
+          stopAutoAdvance();
+          prevSlide();
+          startAutoAdvance();
+        });
+
+        // Dot clicks
+        dots.forEach((dot, i) => {
+          dot.addEventListener('click', () => {
+            stopAutoAdvance();
+            goToSlide(i);
+            startAutoAdvance();
+          });
+        });
+
+        // Touch swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carousel.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+          stopAutoAdvance();
+        }, { passive: true });
+
+        carousel.addEventListener('touchend', (e) => {
+          touchEndX = e.changedTouches[0].screenX;
+          const diff = touchStartX - touchEndX;
+          if (Math.abs(diff) > 50) {
+            if (diff > 0) nextSlide();
+            else prevSlide();
+          }
+          startAutoAdvance();
+        }, { passive: true });
+
+        // Pause on hover (desktop)
+        carousel.addEventListener('mouseenter', stopAutoAdvance);
+        carousel.addEventListener('mouseleave', startAutoAdvance);
+
+        // Start auto-advance
+        startAutoAdvance();
+      })();
+    </script>
+  </body>
+</html>

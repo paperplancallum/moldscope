@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Your Data - MoldScope</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        background: #fff;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        border-bottom: 1px solid #eee;
+        position: sticky;
+        top: 0;
+        background: #fff;
+        z-index: 100;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: 700;
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: #333;
+      }
+
+      .nav-link {
+        color: #2563eb;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .nav-link:hover {
+        text-decoration: underline;
+      }
+
+      .page-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #1e293b;
+      }
+
+      .page-subtitle {
+        color: #666;
+        font-size: 16px;
+        margin-bottom: 30px;
+      }
+
+      .content h2 {
+        font-size: 22px;
+        margin: 30px 0 15px;
+        color: #1e293b;
+      }
+
+      .content p {
+        margin-bottom: 15px;
+      }
+
+      .content ul {
+        margin: 15px 0 15px 30px;
+      }
+
+      .content ul li {
+        margin-bottom: 10px;
+      }
+
+      .info-box {
+        background: #f0f9ff;
+        border-left: 4px solid #2563eb;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .warning-box {
+        background: #fef3c7;
+        border-left: 4px solid #f59e0b;
+        padding: 15px 20px;
+        margin: 20px 0;
+        border-radius: 0 8px 8px 0;
+      }
+
+      .deletion-options {
+        display: grid;
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .deletion-card {
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 25px;
+        transition: border-color 0.3s;
+      }
+
+      .deletion-card:hover {
+        border-color: #2563eb;
+      }
+
+      .deletion-card h3 {
+        font-size: 20px;
+        color: #1e293b;
+        margin-bottom: 10px;
+      }
+
+      .deletion-card p {
+        color: #64748b;
+        margin-bottom: 15px;
+      }
+
+      .deletion-card ul {
+        margin: 0 0 20px 20px;
+        color: #64748b;
+      }
+
+      .deletion-card ul li {
+        margin-bottom: 5px;
+      }
+
+      .form-container {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 30px;
+        margin-top: 30px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #1e293b;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 16px;
+        font-family: inherit;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        outline: none;
+        border-color: #2563eb;
+      }
+
+      .form-group textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .checkbox-group input[type="checkbox"] {
+        width: auto;
+        margin-top: 4px;
+      }
+
+      .checkbox-group label {
+        font-weight: 400;
+        margin-bottom: 0;
+      }
+
+      .submit-btn {
+        background: #dc2626;
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s;
+        width: 100%;
+      }
+
+      .submit-btn:hover {
+        background: #b91c1c;
+      }
+
+      .submit-btn:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+
+      .email-option {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 30px;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .email-option p {
+        color: #64748b;
+        margin-bottom: 10px;
+      }
+
+      .email-option a {
+        color: #2563eb;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .email-option a:hover {
+        text-decoration: underline;
+      }
+
+      .footer {
+        background: #f8fafc;
+        padding: 40px;
+        margin-top: 60px;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+
+      .footer-logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2563eb;
+        margin-bottom: 15px;
+      }
+
+      .footer-section h4 {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 15px;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section ul li {
+        margin-bottom: 8px;
+      }
+
+      .footer-section ul li a {
+        color: #666;
+        text-decoration: none;
+      }
+
+      .footer-section ul li a:hover {
+        color: #2563eb;
+      }
+
+      .footer-copyright {
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #ddd;
+        color: #888;
+        font-size: 14px;
+      }
+
+      .usa-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: #dbeafe;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #1d4ed8;
+        margin-top: 10px;
+      }
+
+      .success-message {
+        display: none;
+        background: #d1fae5;
+        border: 2px solid #10b981;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .success-message h3 {
+        color: #065f46;
+        margin-bottom: 10px;
+      }
+
+      .success-message p {
+        color: #047857;
+      }
+
+      @media (max-width: 600px) {
+        .header {
+          padding: 15px 20px;
+        }
+
+        .page-container {
+          padding: 30px 20px;
+        }
+
+        .page-title {
+          font-size: 26px;
+        }
+
+        .form-container {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="logo">MoldScope<span>&trade;</span></a>
+      <a href="index.html" class="nav-link">&larr; Back to Home</a>
+    </header>
+
+    <div class="page-container">
+      <h1 class="page-title">Delete Your Data</h1>
+      <p class="page-subtitle">
+        Request deletion of your personal data from the MoldScope App
+      </p>
+
+      <div class="content">
+        <div class="info-box">
+          <p>
+            <strong>Your privacy matters to us.</strong> You have the right to request deletion
+            of your personal data at any time. Use this page to submit a deletion request, and
+            we will process it within 30 days.
+          </p>
+        </div>
+
+        <h2>What Data Can Be Deleted?</h2>
+        <p>You have two options for data deletion:</p>
+
+        <div class="deletion-options">
+          <div class="deletion-card">
+            <h3>Partial Data Deletion</h3>
+            <p>
+              Delete specific data while keeping your account active. This allows you to
+              continue using the MoldScope App.
+            </p>
+            <p><strong>Data that can be deleted:</strong></p>
+            <ul>
+              <li>Sample photographs and images</li>
+              <li>Past analysis reports and results</li>
+              <li>Usage history and activity logs</li>
+              <li>Marketing preferences and communication history</li>
+            </ul>
+            <p><strong>Data that will be retained:</strong></p>
+            <ul>
+              <li>Account credentials (email and password)</li>
+              <li>Basic profile information (name)</li>
+            </ul>
+          </div>
+
+          <div class="deletion-card">
+            <h3>Complete Account Deletion</h3>
+            <p>
+              Permanently delete your account and all associated data. This action cannot be undone.
+            </p>
+            <p><strong>All data will be deleted:</strong></p>
+            <ul>
+              <li>Your account and login credentials</li>
+              <li>Profile information (name, email)</li>
+              <li>All sample photographs</li>
+              <li>All analysis reports and results</li>
+              <li>Usage history and preferences</li>
+              <li>All associated records</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="warning-box">
+          <p>
+            <strong>Please note:</strong> After deletion, you will no longer have access to your
+            analysis history or past reports. If you may need this information in the future,
+            please download your data before submitting a deletion request.
+          </p>
+        </div>
+
+        <h2>Submit a Deletion Request</h2>
+        <p>
+          Fill out the form below to request deletion of your data. We will verify your identity
+          and process your request within 30 days.
+        </p>
+
+        <div class="form-container">
+          <form id="deletionForm">
+            <div class="form-group">
+              <label for="email">Email Address (associated with your account) *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="Enter your account email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="fullName">Full Name *</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                required
+                placeholder="Enter your full name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="deletionType">Deletion Type *</label>
+              <select id="deletionType" name="deletionType" required>
+                <option value="">Select an option</option>
+                <option value="partial">Partial Data Deletion (keep my account)</option>
+                <option value="full">Complete Account Deletion (delete everything)</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="partialOptions" style="display: none;">
+              <label>Select data to delete:</label>
+              <div class="checkbox-group">
+                <input type="checkbox" id="deletePhotos" name="deletePhotos" />
+                <label for="deletePhotos">Sample photographs and images</label>
+              </div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="deleteReports" name="deleteReports" />
+                <label for="deleteReports">Analysis reports and results</label>
+              </div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="deleteHistory" name="deleteHistory" />
+                <label for="deleteHistory">Usage history and activity logs</label>
+              </div>
+              <div class="checkbox-group">
+                <input type="checkbox" id="deleteMarketing" name="deleteMarketing" />
+                <label for="deleteMarketing">Marketing preferences and communication history</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reason">Reason for deletion (optional)</label>
+              <textarea
+                id="reason"
+                name="reason"
+                placeholder="Let us know why you're requesting deletion (optional)"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <div class="checkbox-group">
+                <input type="checkbox" id="confirmDeletion" name="confirmDeletion" required />
+                <label for="confirmDeletion">
+                  I understand that this action may be irreversible and that I will lose access
+                  to the selected data. *
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+              Submit Deletion Request
+            </button>
+          </form>
+
+          <div class="success-message" id="successMessage">
+            <h3>Request Submitted Successfully</h3>
+            <p>
+              We have received your data deletion request. You will receive a confirmation
+              email shortly. We will process your request within 30 days.
+            </p>
+          </div>
+        </div>
+
+        <div class="email-option">
+          <p>Prefer to email us directly?</p>
+          <a href="mailto:privacy@moldscope.com?subject=Data%20Deletion%20Request">
+            privacy@moldscope.com
+          </a>
+        </div>
+
+        <h2>What Happens After You Submit?</h2>
+        <ul>
+          <li><strong>Verification:</strong> We will send a confirmation email to verify your identity</li>
+          <li><strong>Processing:</strong> Your request will be processed within 30 days</li>
+          <li><strong>Confirmation:</strong> You will receive a final confirmation once deletion is complete</li>
+          <li><strong>Retention:</strong> Some data may be retained for legal or compliance purposes as described in our <a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
+
+        <h2>Questions?</h2>
+        <p>
+          If you have any questions about data deletion or your privacy rights, please contact
+          us at <a href="mailto:privacy@moldscope.com">privacy@moldscope.com</a> or visit our
+          <a href="privacy-policy.html">Privacy Policy</a> page for more information.
+        </p>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">MoldScope&trade;</div>
+          <p style="font-size: 12px; color: #666; margin-top: 10px">
+            Professional-grade mold testing<br />for every home.
+          </p>
+          <div class="usa-badge" style="margin-top: 15px">Made in USA</div>
+          <p style="font-size: 12px; color: #666; margin-top: 15px;">
+            MoldScope LLC<br />
+            123 Lab Drive<br />
+            Wilmington, DE 19801
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="privacy.html">Privacy Policy (Website)</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy (App)</a></li>
+            <li><a href="refund.html">Refund Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="index.html#about">About Us</a></li>
+            <li><a href="index.html#lab">Our Lab</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-copyright">
+        Copyright &copy; 2026 MoldScope&trade;. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      // Show/hide partial deletion options based on selection
+      document.getElementById('deletionType').addEventListener('change', function() {
+        const partialOptions = document.getElementById('partialOptions');
+        if (this.value === 'partial') {
+          partialOptions.style.display = 'block';
+        } else {
+          partialOptions.style.display = 'none';
+        }
+      });
+
+      // Handle form submission
+      document.getElementById('deletionForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const form = this;
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        // Disable submit button
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+
+        // Simulate form submission (replace with actual API call)
+        setTimeout(function() {
+          // Hide form and show success message
+          form.style.display = 'none';
+          successMessage.style.display = 'block';
+
+          // Scroll to success message
+          successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 1500);
+      });
+    </script>
+  </body>
+</html>

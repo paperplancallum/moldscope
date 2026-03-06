@@ -1,0 +1,131 @@
+<mjml lang="en">
+  <mj-head>
+    <mj-title>Last chance: Your exclusive quiz offer</mj-title>
+    <mj-preview>This is my last email about your quiz results.</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="'Open Sans', Arial, sans-serif" />
+      <mj-text font-size="16px" line-height="24px" color="#333333" />
+      <mj-button background-color="#fdd835" color="#000000" font-weight="700" border-radius="8px" />
+    </mj-attributes>
+    <mj-breakpoint width="599px" />
+    <mj-font href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" name="Open Sans" />
+    <mj-style>
+      u + .emailify a,
+      #MessageViewBody a,
+      a[x-apple-data-detectors] {
+        color: inherit !important;
+        text-decoration: none !important;
+        font-size: inherit !important;
+        font-family: inherit !important;
+        font-weight: inherit !important;
+        line-height: inherit !important;
+      }
+      @media only screen and (max-width: 599px) {
+        .mobile-padding { padding-left: 16px !important; padding-right: 16px !important; }
+      }
+    </mj-style>
+    <mj-raw>
+      <meta name="color-scheme" content="light dark" />
+      <meta name="supported-color-schemes" content="light dark" />
+    </mj-raw>
+  </mj-head>
+  <mj-body background-color="#f5f5f5" width="600px">
+    <!-- Header with Logo -->
+    <mj-section background-color="#ffffff" padding="24px 32px">
+      <mj-column>
+        <mj-text align="center" font-size="28px" font-weight="700" padding="0">
+          <span style="color:#2563eb;">Mold</span><span style="color:#333333;">Scope</span>
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Main Content -->
+    <mj-section background-color="#ffffff" padding="0 32px 32px 32px">
+      <mj-column>
+        <mj-text padding-bottom="16px">
+          Hi {{firstName | default: "there"}},
+        </mj-text>
+
+        <mj-text padding-bottom="16px">
+          This is my last email about your quiz results.
+        </mj-text>
+
+        <mj-text padding-bottom="16px">
+          I don't want to keep filling your inbox, so I'll keep this short:
+        </mj-text>
+
+        <mj-text padding-bottom="16px">
+          A week ago, you took our Mold Risk Quiz and scored {{moldRiskScore}}. That score indicated some risk factors in your home environment.
+        </mj-text>
+
+        <mj-text padding-bottom="8px">
+          Since then, I've sent you some information about:
+        </mj-text>
+
+        <mj-text padding-bottom="4px">
+          - Why testing yourself first can save you thousands
+        </mj-text>
+        <mj-text padding-bottom="4px">
+          - Where mold typically hides in homes
+        </mj-text>
+        <mj-text padding-bottom="16px">
+          - How our kit works
+        </mj-text>
+
+        <mj-text padding-bottom="16px">
+          If you're ready to get answers, your discount code <strong>10OFF</strong> is still active for a little while longer.
+        </mj-text>
+
+        <mj-text font-weight="700" padding-bottom="8px">
+          Here's what you get:
+        </mj-text>
+
+        <mj-text padding-bottom="4px">
+          - 10-pack testing kit
+        </mj-text>
+        <mj-text padding-bottom="4px">
+          - Free lab analysis
+        </mj-text>
+        <mj-text padding-bottom="4px">
+          - Results in 48 hours
+        </mj-text>
+        <mj-text padding-bottom="24px">
+          - 90-day money-back guarantee
+        </mj-text>
+
+        <mj-button href="https://getmoldscope.com/product.html" padding-bottom="24px">
+          Get Your Kit
+        </mj-button>
+
+        <mj-text font-weight="700" padding-bottom="8px">
+          Not ready to test?
+        </mj-text>
+
+        <mj-text padding-bottom="16px">
+          That's okay too. If you have questions or want to talk through your situation, just reply to this email. I read every response.
+        </mj-text>
+
+        <mj-text padding-bottom="16px">
+          Either way, I hope you find the answers you're looking for.
+        </mj-text>
+
+        <mj-text>
+          Take care,<br />
+          The MoldScope Team
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <!-- Footer -->
+    <mj-section background-color="#eeeeee" padding="16px 32px">
+      <mj-column>
+        <mj-text align="center" color="#777777" font-size="12px" padding-bottom="8px">
+          You're receiving this email because you took our Home Mold Risk Quiz.
+        </mj-text>
+        <mj-text align="center" font-size="12px">
+          <a href="{unsubscribe_link}" style="color:#555555;text-decoration:underline;">Unsubscribe</a>
+        </mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

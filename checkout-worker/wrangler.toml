@@ -1,0 +1,9 @@
+name = "moldscope-checkout"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+[vars]
+PRICE_ID = "price_1SlqJsLjt7RDoD3xAA9ijfug"
+SUCCESS_URL = "https://getmoldscope.com/success.html"
+CANCEL_URL = "https://getmoldscope.com/product.html"
+META_PIXEL_ID = "850472237962033"

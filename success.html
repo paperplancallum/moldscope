@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmed - MoldScope</title>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '850472237962033');
+    fbq('track', 'PageView');
+
+    // Get session_id from URL for deduplication
+    const urlParams = new URLSearchParams(window.location.search);
+    const sessionId = urlParams.get('session_id');
+
+    // Track Purchase event (client-side, deduplicated with server-side via event_id)
+    if (sessionId) {
+      fbq('track', 'Purchase', {
+        content_name: 'MoldScope 10-Pack Kit',
+        content_ids: ['prod_TjIvsoC2Au68Rt'],
+        content_type: 'product',
+        value: 99.00,
+        currency: 'USD',
+        num_items: 1
+      }, { eventID: sessionId });
+
+      // Also send server-side event via Conversion API for better tracking
+      fetch('https://moldscope-checkout.callum-a29.workers.dev/track-purchase', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          session_id: sessionId,
+          user_agent: navigator.userAgent,
+          source_url: window.location.href
+        })
+      }).catch(err => console.log('Server-side tracking:', err));
+    }
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=850472237962033&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+
+    <!-- Microsoft Clarity -->
+    <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "uw5qfph4zx");
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Open Sans", sans-serif;
+        background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .header {
+        background: #fff;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 15px 20px;
+      }
+
+      .header-inner {
+        max-width: 800px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: center;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .logo span {
+        color: #333;
+      }
+
+      .main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+
+      .success-card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 50px 40px;
+        max-width: 600px;
+        width: 100%;
+        text-align: center;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      }
+
+      .success-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 25px;
+        font-size: 40px;
+        color: #fff;
+      }
+
+      h1 {
+        font-size: 32px;
+        font-weight: 800;
+        color: #065f46;
+        margin-bottom: 15px;
+      }
+
+      .subtitle {
+        font-size: 18px;
+        color: #047857;
+        margin-bottom: 30px;
+      }
+
+      .order-details {
+        background: #f0fdf4;
+        border: 2px solid #86efac;
+        border-radius: 12px;
+        padding: 25px;
+        margin-bottom: 30px;
+        text-align: left;
+      }
+
+      .order-details h3 {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #059669;
+        margin-bottom: 15px;
+      }
+
+      .order-item {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+      }
+
+      .order-item img {
+        width: 70px;
+        height: 70px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      .order-item-info {
+        flex: 1;
+      }
+
+      .order-item-name {
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 4px;
+      }
+
+      .order-item-desc {
+        font-size: 13px;
+        color: #64748b;
+      }
+
+      .order-item-price {
+        font-size: 18px;
+        font-weight: 700;
+        color: #059669;
+      }
+
+      .next-steps {
+        text-align: left;
+        margin-bottom: 30px;
+      }
+
+      .next-steps h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 15px;
+      }
+
+      .step {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 15px;
+        align-items: flex-start;
+      }
+
+      .step-number {
+        width: 28px;
+        height: 28px;
+        background: #2563eb;
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .step-content {
+        flex: 1;
+      }
+
+      .step-title {
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 2px;
+      }
+
+      .step-desc {
+        font-size: 14px;
+        color: #64748b;
+      }
+
+      .app-reminder {
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        border: 2px solid #2563eb;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 25px;
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        text-align: left;
+      }
+
+      .app-reminder img {
+        width: 60px;
+        height: auto;
+        border-radius: 8px;
+      }
+
+      .app-reminder-content h4 {
+        font-size: 15px;
+        color: #1e40af;
+        margin-bottom: 5px;
+      }
+
+      .app-reminder-content p {
+        font-size: 13px;
+        color: #1e40af;
+        margin-bottom: 8px;
+      }
+
+      .app-badges {
+        display: flex;
+        gap: 8px;
+      }
+
+      .app-badges img {
+        height: 28px;
+        width: auto;
+        border-radius: 0;
+      }
+
+      .support-note {
+        font-size: 14px;
+        color: #64748b;
+        margin-bottom: 25px;
+      }
+
+      .support-note a {
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        text-decoration: none;
+        padding: 14px 30px;
+        border-radius: 8px;
+        transition: transform 0.2s;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-2px);
+      }
+
+      .footer {
+        background: #1e293b;
+        color: #94a3b8;
+        padding: 20px;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      .footer a {
+        color: #94a3b8;
+        text-decoration: none;
+      }
+
+      @media (max-width: 600px) {
+        .success-card {
+          padding: 30px 20px;
+        }
+
+        h1 {
+          font-size: 26px;
+        }
+
+        .app-reminder {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .app-badges {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="index.html" class="logo">MoldScope<span>™</span></a>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="success-card">
+        <div class="success-icon">✓</div>
+
+        <h1>Order Confirmed!</h1>
+        <p class="subtitle">Thank you for your purchase. Your kit is on its way!</p>
+
+        <div class="order-details">
+          <h3>Your Order</h3>
+          <div class="order-item">
+            <img src="images/product-kit.jpg" alt="MoldScope Kit" />
+            <div class="order-item-info">
+              <div class="order-item-name">MoldScope 10-Pack Kit</div>
+              <div class="order-item-desc">Includes FREE lab analysis</div>
+            </div>
+            <div class="order-item-price">$99</div>
+          </div>
+        </div>
+
+        <div class="next-steps">
+          <h3>What Happens Next</h3>
+
+          <div class="step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <div class="step-title">Shipping Confirmation</div>
+              <div class="step-desc">You'll receive a tracking number via email within 1-2 business days.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <div class="step-title">Download the App</div>
+              <div class="step-desc">Get the MoldScope app ready so you can follow along when your kit arrives.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <div class="step-title">Test Your Home</div>
+              <div class="step-desc">Follow our step-by-step guide to collect samples from your home.</div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <div class="step-title">Get Results in 48 Hours</div>
+              <div class="step-desc">Submit your photos through the app and receive your detailed report.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-reminder">
+          <img src="images/app-mockup.png" alt="MoldScope App" />
+          <div class="app-reminder-content">
+            <h4>Download the MoldScope App</h4>
+            <p>Get step-by-step guidance and submit your samples with one tap.</p>
+            <div class="app-badges">
+              <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="App Store" />
+              <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" />
+            </div>
+          </div>
+        </div>
+
+        <p class="support-note">
+          Questions? Contact us at <a href="mailto:support@moldscope.com">support@moldscope.com</a> or visit our <a href="contact.html">Help Center</a>.
+        </p>
+
+        <a href="index.html" class="cta-button">Return to Homepage</a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 MoldScope. All rights reserved.</p>
+    </footer>
+  </body>
+</html>

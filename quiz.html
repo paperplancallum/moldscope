@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Is Your Home Making You Sick? | Free Mold Risk Quiz | MoldScope</title>
+  <meta name="description" content="Take our free 2-minute quiz to discover your home's mold risk score. Find out if hidden mold could be causing your symptoms.">
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '850472237962033');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=850472237962033&ev=PageView&noscript=1"
+  /></noscript>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "uw5qfph4zx");
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(180deg, #f0f4f8 0%, #e2e8f0 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    /* Header */
+    .header {
+      background: #fff;
+      padding: 15px 20px;
+      border-bottom: 1px solid #e2e8f0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: #1e293b;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #e2e8f0;
+      z-index: 99;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    /* Main Container */
+    .quiz-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 100px 20px 40px;
+      min-height: 100vh;
+    }
+
+    /* Quiz Steps */
+    .quiz-step {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .quiz-step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Welcome Screen */
+    .welcome-screen {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      background: #dc2626;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .welcome-title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 15px;
+      color: #1e293b;
+    }
+
+    .welcome-subtitle {
+      font-size: 18px;
+      color: #64748b;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .welcome-image {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 18px 40px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    .start-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .start-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Question Screens */
+    .question-screen {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .question-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .question-subtitle {
+      font-size: 15px;
+      color: #64748b;
+      margin-bottom: 30px;
+    }
+
+    /* Answer Options */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .option-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-align: left;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .option-card:hover {
+      border-color: #2563eb;
+      background: #f8fafc;
+    }
+
+    .option-card.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .option-card .emoji {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .option-card .text {
+      font-size: 16px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .option-card .checkbox {
+      width: 22px;
+      height: 22px;
+      border: 2px solid #cbd5e1;
+      border-radius: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .option-card.selected .checkbox {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .option-card.selected .checkbox::after {
+      content: "✓";
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Continue Button */
+    .continue-btn {
+      display: block;
+      width: 100%;
+      max-width: 450px;
+      margin: 25px auto 0;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 16px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .continue-btn.enabled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .continue-btn.enabled:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Email Capture */
+    .email-screen {
+      text-align: center;
+      padding: 40px 0;
+    }
+
+    .email-icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .email-form {
+      max-width: 400px;
+      margin: 30px auto 0;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      border-color: #2563eb;
+    }
+
+    .form-group input::placeholder {
+      color: #94a3b8;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 18px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .email-disclaimer {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+
+    /* Results Screen */
+    .results-screen {
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .score-container {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 30px;
+    }
+
+    .score-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--score-color) calc(var(--score) * 1%),
+        #e2e8f0 calc(var(--score) * 1%)
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .score-circle::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: #fff;
+      border-radius: 50%;
+    }
+
+    .score-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .score-number {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--score-color);
+      line-height: 1;
+    }
+
+    .score-label {
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .risk-low {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .risk-moderate {
+      background: #fef9c3;
+      color: #854d0e;
+    }
+
+    .risk-high {
+      background: #fed7aa;
+      color: #9a3412;
+    }
+
+    .risk-critical {
+      background: #fecaca;
+      color: #991b1b;
+    }
+
+    .results-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+
+    .results-summary {
+      font-size: 16px;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Discount Box */
+    .discount-box {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 25px;
+      margin: 30px 0;
+    }
+
+    .discount-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+
+    .discount-code {
+      display: inline-block;
+      background: #fff;
+      border: 2px dashed #f59e0b;
+      padding: 10px 25px;
+      font-size: 24px;
+      font-weight: 800;
+      color: #d97706;
+      border-radius: 8px;
+      letter-spacing: 2px;
+    }
+
+    .discount-note {
+      font-size: 13px;
+      color: #92400e;
+      margin-top: 10px;
+    }
+
+    /* Product Recommendation */
+    .product-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 25px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin: 25px 0;
+    }
+
+    .product-card img {
+      width: 100%;
+      max-width: 250px;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .product-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .product-price {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .product-price .original {
+      color: #94a3b8;
+      text-decoration: line-through;
+      margin-right: 10px;
+    }
+
+    .product-price .sale {
+      color: #2563eb;
+      font-weight: 800;
+      font-size: 24px;
+    }
+
+    .product-features {
+      text-align: left;
+      margin: 20px 0;
+    }
+
+    .product-features li {
+      padding: 8px 0;
+      padding-left: 25px;
+      position: relative;
+      font-size: 14px;
+      color: #475569;
+      list-style: none;
+    }
+
+    .product-features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #22c55e;
+      font-weight: 700;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #000;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 18px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Footer */
+    .quiz-footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .quiz-footer a {
+      color: #64748b;
+    }
+
+    /* Loading State */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #fff;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Options Comparison Section */
+    .section-header {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 40px 0 20px;
+      color: #1e293b;
+    }
+
+    .options-comparison {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .option-compare-card {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+      transition: all 0.2s;
+    }
+
+    .option-compare-card.recommended {
+      border-color: #2563eb;
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      position: relative;
+    }
+
+    .option-compare-card.recommended::before {
+      content: "RECOMMENDED";
+      position: absolute;
+      top: -10px;
+      right: 15px;
+      background: #2563eb;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .option-compare-card.warning {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .option-compare-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .option-compare-icon {
+      font-size: 28px;
+    }
+
+    .option-compare-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .option-compare-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .option-compare-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .option-compare-row .icon {
+      width: 20px;
+      text-align: center;
+    }
+
+    .option-compare-row.highlight {
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .option-compare-row.warning-text {
+      color: #dc2626;
+    }
+
+    /* Why Test Section */
+    .why-test-section {
+      background: #f0fdf4;
+      border: 2px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 25px;
+      margin: 30px 0;
+      text-align: left;
+    }
+
+    .why-test-header {
+      font-size: 18px;
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .why-test-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .why-test-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .why-test-check {
+      width: 24px;
+      height: 24px;
+      background: #22c55e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .why-test-check::after {
+      content: "✓";
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .why-test-content h4 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 3px;
+    }
+
+    .why-test-content p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .welcome-title {
+        font-size: 26px;
+      }
+
+      .question-title {
+        font-size: 22px;
+      }
+
+      .results-title {
+        font-size: 24px;
+      }
+
+      .score-container {
+        width: 160px;
+        height: 160px;
+      }
+
+      .score-circle::before {
+        width: 130px;
+        height: 130px;
+      }
+
+      .score-number {
+        font-size: 38px;
+      }
+
+      .section-header {
+        font-size: 20px;
+      }
+
+      .option-compare-card {
+        padding: 15px;
+      }
+
+      .option-compare-title {
+        font-size: 15px;
+      }
+
+      .why-test-header {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">MoldScope<span>™</span></a>
+    </div>
+  </header>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div class="quiz-container">
+    <!-- Step 0: Welcome -->
+    <div class="quiz-step active" data-step="0">
+      <div class="welcome-screen">
+        <div class="welcome-badge">Free 2-Minute Quiz</div>
+        <h1 class="welcome-title">Is Your Home Making You Sick? 🏠</h1>
+        <p class="welcome-subtitle">Take this quick quiz to discover your home's Mold Risk Score and find out if hidden mold could be causing your symptoms.</p>
+        <img src="images/quiz-hero.jpg" alt="Is your home making you sick?" class="welcome-image">
+        <button class="start-btn" onclick="startQuiz()">
+          Start Quiz
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Step 1: Symptoms -->
+    <div class="quiz-step" data-step="1">
+      <div class="question-screen">
+        <h2 class="question-title">Which of these do you experience regularly? 🤔</h2>
+        <p class="question-subtitle">Choose all that apply</p>
+        <div class="options-grid" data-multi="true" data-question="symptoms">
+          <div class="option-card" data-value="fatigue" data-points="10">
+            <span class="emoji">😴</span>
+            <span class="text">Chronic fatigue / exhaustion</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="congestion" data-points="10">
+            <span class="emoji">🤧</span>
+            <span class="text">Constant congestion / runny nose</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="headaches" data-points="10">
+            <span class="emoji">🤕</span>
+            <span class="text">Frequent headaches / migraines</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="brainfog" data-points="10">
+            <span class="emoji">🧠</span>
+            <span class="text">Brain fog / difficulty concentrating</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="breathing" data-points="10">
+            <span class="emoji">🫁</span>
+            <span class="text">Breathing issues / coughing</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="skin" data-points="10">
+            <span class="emoji">🦠</span>
+            <span class="text">Skin rashes or irritation</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="dizziness" data-points="10">
+            <span class="emoji">😵‍💫</span>
+            <span class="text">Dizziness / vertigo</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="none" data-points="0">
+            <span class="emoji">✨</span>
+            <span class="text">None of these</span>
+            <span class="checkbox"></span>
+          </div>
+        </div>
+        <button class="continue-btn" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Location Pattern -->
+    <div class="quiz-step" data-step="2">
+      <div class="question-screen">
+        <h2 class="question-title">Do your symptoms improve when you leave home? ✈️</h2>
+        <p class="question-subtitle">Think about vacations or extended time away</p>
+        <div class="options-grid" data-multi="false" data-question="location">
+          <div class="option-card" data-value="yes" data-points="15">
+            <span class="emoji">🏖️</span>
+            <span class="text">Yes, noticeably better when traveling</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="maybe" data-points="8">
+            <span class="emoji">🤷</span>
+            <span class="text">Maybe slightly better</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="no" data-points="0">
+            <span class="emoji">🏠</span>
+            <span class="text">No difference - same everywhere</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="unsure" data-points="5">
+            <span class="emoji">❓</span>
+            <span class="text">I haven't really noticed</span>
+            <span class="checkbox"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Home Age -->
+    <div class="quiz-step" data-step="3">
+      <div class="question-screen">
+        <h2 class="question-title">How old is your home? 🏗️</h2>
+        <p class="question-subtitle">Older homes have higher mold risk</p>
+        <div class="options-grid" data-multi="false" data-question="homeAge">
+          <div class="option-card" data-value="pre1980" data-points="10">
+            <span class="emoji">🏚️</span>
+            <span class="text">Built before 1980</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="1980-2000" data-points="5">
+            <span class="emoji">🏘️</span>
+            <span class="text">1980 - 2000</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="2000-2015" data-points="3">
+            <span class="emoji">🏡</span>
+            <span class="text">2000 - 2015</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="post2015" data-points="0">
+            <span class="emoji">🏠</span>
+            <span class="text">After 2015</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="unsure" data-points="5">
+            <span class="emoji">❓</span>
+            <span class="text">I'm not sure</span>
+            <span class="checkbox"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4: Water History -->
+    <div class="quiz-step" data-step="4">
+      <div class="question-screen">
+        <h2 class="question-title">Has your home had water damage or leaks? 💧</h2>
+        <p class="question-subtitle">Even minor leaks can lead to mold growth</p>
+        <div class="options-grid" data-multi="false" data-question="waterDamage">
+          <div class="option-card" data-value="significant" data-points="15">
+            <span class="emoji">🌊</span>
+            <span class="text">Yes, significant flooding or damage</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="minor" data-points="8">
+            <span class="emoji">💦</span>
+            <span class="text">Some minor leaks or issues</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="no" data-points="0">
+            <span class="emoji">✅</span>
+            <span class="text">No, never had problems</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="unsure" data-points="5">
+            <span class="emoji">🤷</span>
+            <span class="text">I'm not sure / previous owners</span>
+            <span class="checkbox"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5: Warning Signs -->
+    <div class="quiz-step" data-step="5">
+      <div class="question-screen">
+        <h2 class="question-title">Have you noticed any of these in your home? 👀</h2>
+        <p class="question-subtitle">Choose all that apply</p>
+        <div class="options-grid" data-multi="true" data-question="warningSigns">
+          <div class="option-card" data-value="musty" data-points="8">
+            <span class="emoji">👃</span>
+            <span class="text">Musty or earthy odors</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="visible" data-points="12">
+            <span class="emoji">🔍</span>
+            <span class="text">Visible mold spots (any color)</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="condensation" data-points="6">
+            <span class="emoji">💨</span>
+            <span class="text">Condensation on windows</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="peeling" data-points="8">
+            <span class="emoji">🎨</span>
+            <span class="text">Peeling paint or wallpaper</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="humidity" data-points="6">
+            <span class="emoji">🌡️</span>
+            <span class="text">Humidity feels high</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="none" data-points="0">
+            <span class="emoji">✨</span>
+            <span class="text">None of these</span>
+            <span class="checkbox"></span>
+          </div>
+        </div>
+        <button class="continue-btn" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 6: Duration -->
+    <div class="quiz-step" data-step="6">
+      <div class="question-screen">
+        <h2 class="question-title">How long have you been experiencing symptoms? ⏰</h2>
+        <p class="question-subtitle">Longer exposure = higher risk</p>
+        <div class="options-grid" data-multi="false" data-question="duration">
+          <div class="option-card" data-value="less1month" data-points="0">
+            <span class="emoji">📅</span>
+            <span class="text">Less than 1 month</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="1-6months" data-points="5">
+            <span class="emoji">📆</span>
+            <span class="text">1-6 months</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="6-12months" data-points="10">
+            <span class="emoji">🗓️</span>
+            <span class="text">6-12 months</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="over1year" data-points="15">
+            <span class="emoji">📚</span>
+            <span class="text">Over a year</span>
+            <span class="checkbox"></span>
+          </div>
+          <div class="option-card" data-value="onoff" data-points="8">
+            <span class="emoji">🤷</span>
+            <span class="text">On and off for a while</span>
+            <span class="checkbox"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 7: Email Capture -->
+    <div class="quiz-step" data-step="7">
+      <div class="email-screen">
+        <div class="email-icon">📊</div>
+        <h2 class="question-title">Your results are ready!</h2>
+        <p class="question-subtitle">Enter your email to see your personalized Mold Risk Score and unlock your exclusive 10% discount.</p>
+        <form class="email-form" onsubmit="submitEmail(event)">
+          <div class="form-group">
+            <input type="email" id="emailInput" placeholder="Enter your email address" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="nameInput" placeholder="First name (optional)">
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Get My Results →
+          </button>
+        </form>
+        <p class="email-disclaimer">We'll also send you tips on improving your home's air quality. Unsubscribe anytime.</p>
+      </div>
+    </div>
+
+    <!-- Step 8: Results -->
+    <div class="quiz-step" data-step="8">
+      <div class="results-screen">
+        <div class="score-container">
+          <div class="score-circle" id="scoreCircle" style="--score: 0; --score-color: #22c55e;">
+            <div class="score-inner">
+              <div class="score-number" id="scoreNumber">0</div>
+              <div class="score-label">Risk Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="risk-badge" id="riskBadge">Calculating...</div>
+
+        <h2 class="results-title" id="resultsTitle">Analyzing Your Results...</h2>
+        <p class="results-summary" id="resultsSummary">Please wait while we calculate your personalized mold risk assessment.</p>
+
+        <!-- What You Can Do Section -->
+        <h3 class="section-header">What You Can Do About It</h3>
+        <div class="options-comparison">
+          <div class="option-compare-card">
+            <div class="option-compare-header">
+              <span class="option-compare-icon">👷</span>
+              <span class="option-compare-title">Hire a Professional Inspector</span>
+            </div>
+            <div class="option-compare-details">
+              <div class="option-compare-row">
+                <span class="icon">💰</span>
+                <span>$500 - $2,000+</span>
+              </div>
+              <div class="option-compare-row">
+                <span class="icon">⏱️</span>
+                <span>2-4 weeks to schedule</span>
+              </div>
+              <div class="option-compare-row">
+                <span class="icon">✓</span>
+                <span>Best for confirmed major issues</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-compare-card recommended">
+            <div class="option-compare-header">
+              <span class="option-compare-icon">🔬</span>
+              <span class="option-compare-title">Test It Yourself First</span>
+            </div>
+            <div class="option-compare-details">
+              <div class="option-compare-row highlight">
+                <span class="icon">💰</span>
+                <span>Under $100</span>
+              </div>
+              <div class="option-compare-row highlight">
+                <span class="icon">⏱️</span>
+                <span>Results in 48 hours</span>
+              </div>
+              <div class="option-compare-row highlight">
+                <span class="icon">✓</span>
+                <span>Test 10 areas of your home</span>
+              </div>
+              <div class="option-compare-row highlight">
+                <span class="icon">✓</span>
+                <span>Lab-verified species identification</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="option-compare-card warning">
+            <div class="option-compare-header">
+              <span class="option-compare-icon">🙈</span>
+              <span class="option-compare-title">Do Nothing</span>
+            </div>
+            <div class="option-compare-details">
+              <div class="option-compare-row">
+                <span class="icon">💰</span>
+                <span>Free... for now</span>
+              </div>
+              <div class="option-compare-row warning-text">
+                <span class="icon">⚠️</span>
+                <span>Mold spreads over time</span>
+              </div>
+              <div class="option-compare-row warning-text">
+                <span class="icon">⚠️</span>
+                <span>Health risks increase</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Why Test First Section -->
+        <div class="why-test-section">
+          <h3 class="why-test-header">Why Testing is the Smart First Step</h3>
+          <div class="why-test-list">
+            <div class="why-test-item">
+              <div class="why-test-check"></div>
+              <div class="why-test-content">
+                <h4>Know exactly what you're dealing with</h4>
+                <p>Lab analysis identifies specific mold species and severity levels</p>
+              </div>
+            </div>
+            <div class="why-test-item">
+              <div class="why-test-check"></div>
+              <div class="why-test-content">
+                <h4>Save thousands of dollars</h4>
+                <p>Why spend $2,000 on an inspector when a $99 test might show you're fine?</p>
+              </div>
+            </div>
+            <div class="why-test-item">
+              <div class="why-test-check"></div>
+              <div class="why-test-content">
+                <h4>Get answers fast</h4>
+                <p>Stop worrying and know for sure within 48 hours</p>
+              </div>
+            </div>
+            <div class="why-test-item">
+              <div class="why-test-check"></div>
+              <div class="why-test-content">
+                <h4>Arm yourself with data</h4>
+                <p>If you do need professional help, you'll have lab results to guide the conversation</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="discount-box">
+          <div class="discount-title">🎉 Your Exclusive Quiz Discount!</div>
+          <div class="discount-code">10OFF</div>
+          <p class="discount-note">Use this code at checkout for 10% off your MoldScope kit</p>
+        </div>
+
+        <div class="product-card">
+          <img src="images/product-kit.jpg" alt="MoldScope Testing Kit">
+          <h3 class="product-name">MoldScope 10-Pack Testing Kit</h3>
+          <div class="product-price">
+            <span class="original">$149</span>
+            <span class="sale">$99</span>
+          </div>
+          <ul class="product-features">
+            <li>Test 10 areas of your home</li>
+            <li>FREE lab analysis included</li>
+            <li>Results in 48 hours</li>
+            <li>Species identification</li>
+            <li>90-day money-back guarantee</li>
+          </ul>
+          <a href="https://moldscope-checkout.callum-a29.workers.dev/checkout" class="cta-btn" id="checkoutBtn">
+            Get Your Kit Now →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="quiz-footer">
+    <p>By continuing, you agree to our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+  </footer>
+
+  <script>
+    // Quiz State
+    const state = {
+      currentStep: 0,
+      totalSteps: 8,
+      answers: {},
+      score: 0,
+      email: '',
+      name: ''
+    };
+
+    // Safe Facebook pixel tracking (handles SDK unload in in-app browsers)
+    function trackEvent(eventName, params) {
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', eventName, params);
+        }
+      } catch (e) {
+        console.log('FB tracking unavailable:', e.message);
+      }
+    }
+
+    // Handle page visibility changes (iOS in-app browser backgrounding)
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'visible') {
+        // Re-sync UI state after returning from background
+        updateProgress();
+
+        // Re-enable submit button if stuck (not during actual submission)
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn && submitBtn.disabled && !submitBtn.dataset.submitting) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = 'Get My Results &rarr;';
+        }
+
+        // Re-enable continue buttons if they have selections
+        document.querySelectorAll('.options-grid[data-multi="true"]').forEach(grid => {
+          const hasSelection = grid.querySelectorAll('.selected').length > 0;
+          const continueBtn = grid.parentElement.querySelector('.continue-btn');
+          if (continueBtn && hasSelection) {
+            continueBtn.classList.add('enabled');
+          }
+        });
+      }
+    });
+
+    // Track ViewContent when quiz starts
+    function startQuiz() {
+      trackEvent('ViewContent', {
+        content_name: 'MoldScope Quiz Started',
+        content_ids: ['quiz'],
+      });
+      goToStep(1);
+    }
+
+    // Update progress bar
+    function updateProgress() {
+      const progress = (state.currentStep / state.totalSteps) * 100;
+      document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    // Go to specific step
+    function goToStep(step) {
+      // Hide all steps
+      document.querySelectorAll('.quiz-step').forEach(el => {
+        el.classList.remove('active');
+      });
+
+      // Show target step
+      const targetStep = document.querySelector(`[data-step="${step}"]`);
+      if (targetStep) {
+        targetStep.classList.add('active');
+        state.currentStep = step;
+        updateProgress();
+
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // Handle option selection with debouncing for mobile
+    let isProcessingClick = false;
+
+    document.querySelectorAll('.options-grid').forEach(grid => {
+      const isMulti = grid.dataset.multi === 'true';
+      const question = grid.dataset.question;
+
+      grid.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', () => {
+          // Debounce rapid clicks (prevents dead clicks on iOS)
+          if (isProcessingClick) return;
+          isProcessingClick = true;
+
+          const value = card.dataset.value;
+          const points = parseInt(card.dataset.points) || 0;
+
+          // Use requestAnimationFrame for smoother DOM updates
+          requestAnimationFrame(() => {
+            if (isMulti) {
+              // Multi-select logic
+              card.classList.toggle('selected');
+
+              // Handle "None of these" exclusive selection
+              if (value === 'none') {
+                grid.querySelectorAll('.option-card').forEach(c => {
+                  if (c !== card) c.classList.remove('selected');
+                });
+              } else {
+                grid.querySelector('[data-value="none"]')?.classList.remove('selected');
+              }
+
+              // Update continue button
+              const hasSelection = grid.querySelectorAll('.selected').length > 0;
+              const continueBtn = grid.parentElement.querySelector('.continue-btn');
+              if (continueBtn) {
+                continueBtn.classList.toggle('enabled', hasSelection);
+              }
+
+              // Store multi-select answers
+              const selected = Array.from(grid.querySelectorAll('.selected')).map(c => ({
+                value: c.dataset.value,
+                points: parseInt(c.dataset.points) || 0
+              }));
+              state.answers[question] = selected;
+
+            } else {
+              // Single-select logic - auto advance
+              grid.querySelectorAll('.option-card').forEach(c => {
+                c.classList.remove('selected');
+              });
+              card.classList.add('selected');
+
+              // Store answer
+              state.answers[question] = { value, points };
+
+              // Auto-advance after short delay
+              setTimeout(() => {
+                nextStep();
+              }, 300);
+            }
+
+            // Reset debounce after 50ms
+            setTimeout(() => {
+              isProcessingClick = false;
+            }, 50);
+          });
+        });
+      });
+    });
+
+    // Go to next step
+    function nextStep() {
+      if (state.currentStep < state.totalSteps) {
+        goToStep(state.currentStep + 1);
+      }
+    }
+
+    // Calculate risk score
+    function calculateScore() {
+      let total = 0;
+
+      Object.values(state.answers).forEach(answer => {
+        if (Array.isArray(answer)) {
+          // Multi-select
+          answer.forEach(a => {
+            total += a.points;
+          });
+        } else if (answer && typeof answer.points === 'number') {
+          // Single select
+          total += answer.points;
+        }
+      });
+
+      // Cap at 100
+      return Math.min(total, 100);
+    }
+
+    // Get risk level
+    function getRiskLevel(score) {
+      if (score <= 25) return { level: 'LOW', class: 'risk-low', color: '#22c55e' };
+      if (score <= 50) return { level: 'MODERATE', class: 'risk-moderate', color: '#eab308' };
+      if (score <= 75) return { level: 'HIGH', class: 'risk-high', color: '#f97316' };
+      return { level: 'CRITICAL', class: 'risk-critical', color: '#dc2626' };
+    }
+
+    // Get results text
+    function getResultsText(score, risk) {
+      const symptoms = state.answers.symptoms || [];
+      const hasSymptoms = symptoms.length > 0 && !symptoms.find(s => s.value === 'none');
+      const locationImproves = state.answers.location?.value === 'yes';
+
+      let title, summary;
+
+      if (risk.level === 'CRITICAL') {
+        title = "⚠️ Critical Risk Detected";
+        summary = "Based on your symptoms, home profile, and environmental factors, your home shows strong indicators of potential mold contamination. We strongly recommend testing as soon as possible.";
+      } else if (risk.level === 'HIGH') {
+        title = "🔴 High Risk Identified";
+        summary = "Your responses indicate several risk factors for mold in your home. " +
+          (locationImproves ? "The fact that your symptoms improve away from home is a significant indicator. " : "") +
+          "Testing your home could provide important answers.";
+      } else if (risk.level === 'MODERATE') {
+        title = "🟡 Moderate Risk Found";
+        summary = "You have some risk factors that warrant attention. " +
+          (hasSymptoms ? "Your symptoms could potentially be connected to your home environment. " : "") +
+          "A mold test can help rule out or confirm any issues.";
+      } else {
+        title = "🟢 Lower Risk Profile";
+        summary = "Good news! Your risk factors are relatively low. However, 70% of homes have some mold present. Testing can give you peace of mind and catch any hidden issues early.";
+      }
+
+      return { title, summary };
+    }
+
+    // Animate score
+    function animateScore(targetScore, risk) {
+      const scoreNumber = document.getElementById('scoreNumber');
+      const scoreCircle = document.getElementById('scoreCircle');
+      let current = 0;
+      const duration = 1500;
+      const steps = 60;
+      const increment = targetScore / steps;
+      const interval = duration / steps;
+
+      scoreCircle.style.setProperty('--score-color', risk.color);
+
+      const animation = setInterval(() => {
+        current += increment;
+        if (current >= targetScore) {
+          current = targetScore;
+          clearInterval(animation);
+        }
+        scoreNumber.textContent = Math.round(current);
+        scoreCircle.style.setProperty('--score', Math.round(current));
+      }, interval);
+    }
+
+    // Submit email
+    async function submitEmail(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('emailInput').value;
+      const name = document.getElementById('nameInput').value;
+      const submitBtn = document.getElementById('submitBtn');
+
+      state.email = email;
+      state.name = name;
+      state.score = calculateScore();
+
+      // Disable button, mark as submitting, and show loading
+      submitBtn.disabled = true;
+      submitBtn.dataset.submitting = 'true';
+      submitBtn.innerHTML = '<span class="loading"></span>Calculating...';
+
+      // Track Lead event (safe wrapper handles SDK unavailability)
+      trackEvent('Lead', {
+        content_name: 'MoldScope Quiz Completed',
+        content_category: 'Quiz Lead',
+        value: state.score,
+      });
+
+      // Send to backend
+      try {
+        await fetch('https://moldscope-checkout.callum-a29.workers.dev/save-lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: state.email,
+            name: state.name,
+            score: state.score,
+            answers: state.answers,
+            source: new URLSearchParams(window.location.search).get('source') || 'direct'
+          })
+        });
+      } catch (err) {
+        console.log('Lead save error:', err);
+      }
+
+      // Clear submitting state and show results
+      delete submitBtn.dataset.submitting;
+      showResults();
+    }
+
+    // Show results
+    function showResults() {
+      const score = state.score;
+      const risk = getRiskLevel(score);
+      const text = getResultsText(score, risk);
+
+      // Update UI
+      const riskBadge = document.getElementById('riskBadge');
+      riskBadge.textContent = risk.level + ' RISK';
+      riskBadge.className = 'risk-badge ' + risk.class;
+
+      document.getElementById('resultsTitle').textContent = text.title;
+      document.getElementById('resultsSummary').textContent = text.summary;
+
+      // Go to results step
+      goToStep(8);
+
+      // Animate score after a brief delay
+      setTimeout(() => {
+        animateScore(score, risk);
+      }, 500);
+    }
+
+    // Initialize
+    updateProgress();
+  </script>
+</body>
+</html>
